@@ -1,0 +1,117 @@
+<?php
+/**
+ * Site footer: logo + contact + legal, one column per top-level item of the Footer menu (its
+ * sub-items are the links), and the logo again as a big watermark cut by the bottom edge.
+ * Overrides hm-starter's parts/site-footer.php (loaded by its footer.php, which also calls wp_footer()).
+ * Left part: Appearance › Footer (ACF options page, inc/options.php). Colours: --footer-* tokens (src/scss/3-components/_footer.scss).
+ *
+ * The menu is read with wp_get_nav_menu_items(), not wp_nav_menu(): hm-core turns items with
+ * sub-items into dropdowns in every wp_nav_menu().
+ */
+
+$logo_file = get_theme_file_path( 'assets/images/logo.svg' );
+$logo      = is_readable( $logo_file ) ? file_get_contents( $logo_file ) : ''; // phpcs:ignore -- theme file.
+
+$columns   = [];
+$locations = get_nav_menu_locations();
+$items     = ! empty( $locations['footer'] ) ? (array) wp_get_nav_menu_items( $locations['footer'] ) : [];
+foreach ( $items as $item ) {
+	if ( ! $item->menu_item_parent ) {
+		$columns[ $item->ID ] = [ 'item' => $item, 'links' => [] ];
+	} elseif ( isset( $columns[ $item->menu_item_parent ] ) ) {
+		$columns[ $item->menu_item_parent ]['links'][] = $item;
+	}
+}
+
+use function Woodpro\footer_option;
+
+$email       = (string) footer_option( 'footer_email' );
+$phone       = (string) footer_option( 'footer_phone' );
+$address     = (string) footer_option( 'footer_address' );
+$legal_links = array_filter( array_column( (array) footer_option( 'footer_legal_links' ), 'link' ), fn( $link ) => ! empty( $link['url'] ) );
+$credit_text = (string) footer_option( 'footer_credit_text' );
+$credit_link = (array) footer_option( 'footer_credit_link' );
+
+/** An ACF link field as <a>. */
+$acf_link = fn( array $link ): string => sprintf(
+	'<a href="%s"%s>%s</a>',
+	esc_url( $link['url'] ),
+	'_blank' === ( $link['target'] ?? '' ) ? ' target="_blank" rel="noopener"' : '',
+	esc_html( ( $link['title'] ?? '' ) ?: $link['url'] )
+);
+
+/** A menu item as a link, or as text when its URL is empty or "#". */
+$item_link = function ( WP_Post $item, string $class ): string {
+	$url = trim( (string) $item->url );
+	if ( '' === $url || '#' === $url ) {
+		return sprintf( '<span class="%s">%s</span>', esc_attr( $class ), esc_html( $item->title ) );
+	}
+	return sprintf(
+		'<a class="%s" href="%s"%s>%s</a>',
+		esc_attr( $class ),
+		esc_url( $url ),
+		'_blank' === $item->target ? ' target="_blank" rel="noopener"' : '',
+		esc_html( $item->title )
+	);
+};
+?>
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer__grid">
+			<div class="site-footer__col site-footer__brand">
+				<div class="site-footer__head">
+					<a class="site-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Home', 'woodpro' ); ?>">
+						<?php echo $logo ?: esc_html( get_bloginfo( 'name' ) ); // phpcs:ignore -- theme file. ?>
+					</a>
+				</div>
+
+				<address class="site-footer__contact">
+					<?php if ( $email ) : ?>
+						<a class="site-footer__strong" href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a>
+					<?php endif; ?>
+					<?php if ( $phone ) : ?>
+						<a class="site-footer__strong" href="tel:<?php echo esc_attr( preg_replace( [ '/\(0\)/', '/[^\d+]/' ], '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a>
+					<?php endif; ?>
+					<?php if ( $address ) : ?>
+						<p><?php echo nl2br( esc_html( $address ) ); ?></p>
+					<?php endif; ?>
+				</address>
+
+				<div class="site-footer__legal">
+					<?php if ( $legal_links ) : ?>
+						<?php foreach ( $legal_links as $link ) : ?>
+							<p><?php echo $acf_link( $link ); // phpcs:ignore -- escaped in $acf_link. ?></p>
+						<?php endforeach; ?>
+					<?php else : ?>
+						<?php the_privacy_policy_link( '<p>', '</p>' ); ?>
+					<?php endif; ?>
+					<?php if ( $credit_text || ! empty( $credit_link['url'] ) ) : ?>
+						<p>
+							<?php echo esc_html( $credit_text ); ?>
+							<?php echo ! empty( $credit_link['url'] ) ? $acf_link( $credit_link ) : ''; // phpcs:ignore -- escaped in $acf_link. ?>
+						</p>
+					<?php endif; ?>
+				</div>
+			</div>
+
+			<?php foreach ( $columns as $column ) : ?>
+				<nav class="site-footer__col" aria-label="<?php echo esc_attr( $column['item']->title ); ?>">
+					<div class="site-footer__head">
+						<?php echo $item_link( $column['item'], 'site-footer__title' ); // phpcs:ignore -- escaped in $item_link. ?>
+					</div>
+					<?php if ( $column['links'] ) : ?>
+						<ul class="site-footer__links">
+							<?php foreach ( $column['links'] as $link ) : ?>
+								<li><?php echo $item_link( $link, 'site-footer__link' ); // phpcs:ignore -- escaped in $item_link. ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</nav>
+			<?php endforeach; ?>
+		</div>
+
+		<?php if ( $logo ) : ?>
+			<div class="site-footer__watermark" aria-hidden="true"><?php echo $logo; // phpcs:ignore -- theme file. ?></div>
+		<?php endif; ?>
+	</div>
+</footer>

@@ -1,0 +1,105 @@
+{
+    "key": "group_woodpro_footer",
+    "title": "Footer",
+    "fields": [
+        {
+            "key": "field_woodpro_footer_tab_contact",
+            "label": "Contact",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_woodpro_footer_email",
+            "label": "Email",
+            "name": "footer_email",
+            "type": "email",
+            "instructions": "Shown in bold, as a mailto: link (hidden from spam bots).",
+            "default_value": "info@wood-pro.be",
+            "placeholder": "info@wood-pro.be"
+        },
+        {
+            "key": "field_woodpro_footer_phone",
+            "label": "Phone",
+            "name": "footer_phone",
+            "type": "text",
+            "instructions": "Shown as written, as a tel: link.",
+            "default_value": "+32 (0) 87 88 28 04",
+            "placeholder": "+32 (0) 87 88 28 04"
+        },
+        {
+            "key": "field_woodpro_footer_address",
+            "label": "Address",
+            "name": "footer_address",
+            "type": "textarea",
+            "instructions": "One line per line.",
+            "default_value": "Chemin des Tilleuls, 26\nB-4840 Welkenraedt",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_woodpro_footer_tab_legal",
+            "label": "Legal",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_woodpro_footer_legal_links",
+            "label": "Legal links",
+            "name": "footer_legal_links",
+            "type": "repeater",
+            "instructions": "Small links under the address (privacy, legal notice…). Empty: the privacy policy page from Settings › Privacy.",
+            "layout": "table",
+            "button_label": "Add a link",
+            "sub_fields": [
+                {
+                    "key": "field_woodpro_footer_legal_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "parent_repeater": "field_woodpro_footer_legal_links"
+                }
+            ]
+        },
+        {
+            "key": "field_woodpro_footer_credit_text",
+            "label": "Credit text",
+            "name": "footer_credit_text",
+            "type": "text",
+            "instructions": "Before the credit link. Leave both empty to hide the credit.",
+            "default_value": "Site internet par",
+            "wrapper": { "width": "50" }
+        },
+        {
+            "key": "field_woodpro_footer_credit_link",
+            "label": "Credit link",
+            "name": "footer_credit_link",
+            "type": "link",
+            "return_format": "array",
+            "wrapper": { "width": "50" }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "woodpro-footer"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Left part of the footer (parts/site-footer.php).",
+    "show_in_rest": 0,
+    "modified": 1793577600
+}

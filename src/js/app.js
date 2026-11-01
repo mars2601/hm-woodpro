@@ -7,7 +7,9 @@ import '../scss/app.scss';
 
 import { onReady } from 'hm-starter/js/modules/core';
 import menu from './modules/menu';
+import footerReveal from './modules/footer-reveal';
 
 onReady( () => {
 	menu();
+	footerReveal();
 } );
