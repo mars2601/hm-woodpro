@@ -219,18 +219,36 @@
 		.site-header__inner {
 			flex-direction: column;
 			justify-content: center;
-			gap: var(--default-space-s);
+			gap: 0;
 			height: auto;
-			padding: var(--default-space-m) 0;
+			padding: var(--default-space-m) 0 0;
 			border-bottom: 1px solid var(--header-border);
 		}
 
+		// First Item on the left edge, last on the right, the same space between all of them:
+		// items keep their own width, the list spreads the free space evenly between them.
 		.site-nav, .site-nav__list{
 			width: 100%;
+		}
+
+		.site-nav__list {
+			justify-content: space-between;
+
 			& > li{
-				flex: 1 1 0;
+				flex: none;
 				display: flex;
-				justify-content: center; 
+				padding-top: var(--default-space-m);
+				padding-bottom: 2.6rem;
+				&.has-btn{
+					padding-top: 0;
+					padding-bottom: 0;
+				}
+			}
+
+			// The 3rd Item under the logo: the last Item (button) gets a margin before it that evens out
+			// the labels' widths (src/js/modules/header-align.js sets --nav-last-offset; negative = less room).
+			& > li[style*="--nav-last-offset"] {
+				margin-left: var(--nav-last-offset);
 			}
 		}
 
