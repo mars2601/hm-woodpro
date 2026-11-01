@@ -28,11 +28,12 @@
 		height: 100%;
 	}
 
-	.card__header{
-		margin-bottom: var(--default-space);
+	.card__img:has(>figure) .card__header{
+		margin-top: var(--default-space);
 	}
 
 	.card__body {
+		margin-top: var(--default-space);
 		display: flex;
 		flex: 1;
 		flex-direction: column;
@@ -70,7 +71,7 @@
 }
 
 // Content inside boxes.
-.flexi_content--boxed {
+.flexi_content--cards.flexi_content--boxed {
 	--grid-gap: calc(var(--default-space) * 2);     // gutter between columns (.grid > [class*=grid-col])
 	--grid-row-gap: calc(var(--default-space) * 2);
 	.card {

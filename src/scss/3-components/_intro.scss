@@ -9,7 +9,8 @@
 	--intro-gap: var(--default-space-s);
 	--intro-divider-width: 40px;
 	--intro-divider-height: 2px;
-	--intro-divider-color: 	linear-gradient(90deg,rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
+	// --intro-divider-color: not set here, so a colour theme can (0-settings/_themes.scss); the
+	// default (fallback below) fades the text colour in and out: black on light themes, white on dark.
 	--intro-divider-space: var(--default-space);
 
 	display: flex;
@@ -33,7 +34,7 @@
 		width: var(--intro-divider-width);
 		height: var(--intro-divider-height);
 		margin-top: calc(var(--intro-divider-space) - var(--intro-gap));
-		background: var(--intro-divider-color);
+		background: var(--intro-divider-color, linear-gradient(90deg, transparent 0%, currentColor 50%, transparent 100%));
 	}
 }
 

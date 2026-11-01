@@ -24,6 +24,9 @@ body {
 	--btn-primary-bg-hover: var(--color-grey-light);
 	--btn-primary-color: var(--color-black);
 	--cards-grid-border: 1px solid var(--color-grey-line-dark);
+	--duo-box-bg: var(--color-grey-dark);
+	--duo-box-color: var(--color-white);
+	--duo-box-border: 1px solid var(--color-grey);
 	.card{
 		color: var(--color-grey-white);
 		--field-color: var(--color-white);
@@ -40,6 +43,9 @@ body {
 .theme--none, .theme--grey {
 	color: var(--color-black);
 	--cards-grid-border: 1px solid var(--color-grey-line-light);
+	--duo-box-bg: var(--color-grey-light);
+	--duo-box-color: var(--color-black);
+	--duo-box-border: 1px solid var(--color-grey-line-light);
 	.card{
 		--card-box-bg: var(--color-grey-light);
 		--card-box-color: var(--color-black);

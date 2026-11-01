@@ -19,6 +19,7 @@ add_filter( 'hm/config', function ( array $config ) {
 	$config['dropdown_morph'] = true;         // one box slides from one Item's panel to the next
 	$config['blocks'][]       = 'sticky-nav';  // Sticky menu: blocks with a menu on the left (hm-core)
 	$config['duo_single_image'] = true;       // Text & image: one image, no carousel
+	$config['duo_boxed']      = true;         // Text & image: Content inside a box setting (src/scss/3-components/_duo-text-image.scss)
 	$config['cards_layout']   = true;         // Cards: Alignment + Content inside boxes settings (src/scss/3-components/_cards.scss)
 	$config['intro_extras']   = true;         // block intros: upper title, paragraph, divider (src/scss/3-components/_intro.scss)
 	return $config;

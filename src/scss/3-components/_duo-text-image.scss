@@ -3,6 +3,9 @@
 // Text & image (hm/duo-text-image): the image takes its half of the grid (.grid-col-6) at full width;
 // its height comes from the "Image ratio" setting (hm-starter base/_helpers.scss: .image_r_{ratio}).
 // The text sits at the top or in the middle of that height: "Text vertical alignment" (.text.center).
+//   .flexi_content--boxed  "Content inside a box" (duo_boxed config): text and image framed together.
+//                          Box colours: --duo-box-* tokens, set per colour theme in 0-settings/_themes.scss.
+//                          Defaults in the fallbacks, not on the block: the theme class is on the same element.
 
 .flexi_content--duo-text-image {
 	.grid {
@@ -30,5 +33,14 @@
 		img {
 			object-fit: cover; // fill the ratio, crop what overflows
 		}
+	}
+
+	// Box: on the container (the block's only child), so it keeps the container's width.
+	&.flexi_content--boxed > * {
+		padding: var(--duo-box-padding, var(--default-space-l));
+		border: var(--duo-box-border, 1px solid var(--color-grey-line-light));
+		border-radius: var(--duo-box-radius, 1.2rem);
+		background-color: var(--duo-box-bg, transparent);
+		color: var(--duo-box-color, inherit);
 	}
 }
