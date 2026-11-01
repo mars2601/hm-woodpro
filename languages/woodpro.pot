@@ -1,0 +1,58 @@
+# woodpro — template. Regenerate: see languages/README.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Domain: woodpro\n"
+
+#: inc/config.php:50
+#: inc/config.php:79
+msgid "Header"
+msgstr ""
+
+#: inc/config.php:55
+msgid "Header layout"
+msgstr ""
+
+#: inc/config.php:56
+msgid "Desktop only. \"Default\" uses the site setting (Appearance › Customize › Header)."
+msgstr ""
+
+#: inc/config.php:59
+msgid "Default"
+msgstr ""
+
+#: inc/config.php:60
+#: inc/config.php:92
+msgid "Horizontal (logo left, menu right)"
+msgstr ""
+
+#: inc/config.php:61
+#: inc/config.php:93
+msgid "Vertical (logo, then menu)"
+msgstr ""
+
+#: inc/config.php:87
+msgid "Layout"
+msgstr ""
+
+#: inc/config.php:88
+msgid "Default for all pages (desktop only: mobile always shows logo + burger). A page can choose another one in its sidebar, \"Header layout\"."
+msgstr ""
+
+#: parts/site-header.php:17
+msgid "Home"
+msgstr ""
+
+#: parts/site-header.php:25
+msgid "Main navigation"
+msgstr ""
+
+#: parts/site-header.php:38
+msgid "Menu"
+msgstr ""
+
+msgid "Black"
+msgstr ""
+
+msgid "Grey"
+msgstr ""

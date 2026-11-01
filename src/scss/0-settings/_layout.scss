@@ -1,8 +1,13 @@
 // ---------
 // 0-settings
-// Layout tokens read by hm-starter (base/_grid.scss).
+// Layout tokens read by hm-starter (base/_grid.scss, base/_container.scss).
 
 :root {
 	--grid-gap: calc(var(--default-space) * 4);     // gutter between columns (.grid > [class*=grid-col])
 	--grid-row-gap: calc(var(--default-space) * 4); // space between rows when columns wrap
+
+	// Container widths (uncomment to change; defaults in hm-starter base/_container.scss).
+	--container-width: 132.2rem;        // .container
+	--container-medium-width: 106rem;   // .container--medium
+	--container-small-width: 86rem;     // .container--small (also the vertical header)
 }
