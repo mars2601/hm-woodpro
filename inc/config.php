@@ -30,6 +30,17 @@ add_filter( 'hm/config', function ( array $config ) {
 add_filter( 'hm_starter/page_theme', fn() => 'default' );
 
 /**
+ * Top bar menus (thin black bar above the header, parts/site-header.php), next to hm-starter's
+ * Primary and Footer. The left one also holds the WPML language selector.
+ */
+add_action( 'after_setup_theme', function () {
+	register_nav_menus( [
+		'top_left'  => __( 'Sup menu left', 'woodpro' ),
+		'top_right' => __( 'Sup menu right', 'woodpro' ),
+	] );
+}, 20 );
+
+/**
  * Header layout: 'horizontal' (logo left, menu right) or 'vertical' (logo, then menu under it).
  * Desktop only; mobile keeps logo + burger. Class `site-header--{layout}` (parts/site-header.php).
  * Default for the whole site: Appearance › Customize › Header.
