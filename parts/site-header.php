@@ -24,9 +24,21 @@ $top_menu = fn( string $location ): string => has_nav_menu( $location ) ? (strin
 $languages = (array) apply_filters( 'wpml_active_languages', null, [ 'skip_missing' => 0, 'orderby' => 'custom' ] );
 $top_left  = $top_menu( 'top_left' );
 $top_right = $top_menu( 'top_right' );
+// Per page: "Hide the top bar on this page" (Header box in the editor sidebar, inc/config.php).
+$hide_topbar = is_singular() && function_exists( 'get_field' ) && get_field( 'hide_topbar', get_queried_object_id() );
+
+// Minimal header (Contact – entry template, inc/contact-entry.php): back button and logo only.
+// Back: the parent page when there is one; otherwise the previous page of this site unless it's one of
+// this page's sub-pages, or home (src/js/modules/back.js: the last page visited outside these pages).
+$minimal = \Woodpro\minimal_chrome();
+$parent  = is_page() ? wp_get_post_parent_id( get_queried_object_id() ) : 0;
+$referer = wp_get_referer();
+$back    = $referer && wp_parse_url( $referer, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST )
+	&& ! ( is_page() && str_starts_with( $referer, (string) get_permalink( get_queried_object_id() ) ) ) ? $referer : home_url( '/' );
+$back    = $parent ? get_permalink( $parent ) : $back;
 ?>
-<header class="site-header site-header--<?php echo esc_attr( $layout ); ?>">
-	<?php if ( $top_left || $top_right || count( $languages ) > 1 ) : ?>
+<header class="site-header site-header--<?php echo esc_attr( $minimal ? 'minimal' : $layout ); ?>">
+	<?php if ( ! $hide_topbar && ( $top_left || $top_right || count( $languages ) > 1 ) ) : ?>
 		<div class="site-topbar">
 			<div class="<?php echo esc_attr( $container ); ?> site-topbar__inner">
 				<div class="site-topbar__side site-topbar__side--left">
@@ -65,6 +77,12 @@ $top_right = $top_menu( 'top_right' );
 	<?php endif; ?>
 	<div class="<?php echo esc_attr( $container ); ?>">
 		<div class="site-header__inner">
+			<?php if ( $minimal ) : ?>
+				<a class="site-header__back" href="<?php echo esc_url( $back ); ?>"<?php echo $parent ? '' : ' data-back'; ?>>
+					<span class="u-sr-accessible"><?php esc_html_e( 'Back', 'woodpro' ); ?></span>
+					<?php echo icon( 'chevron-left' ); // phpcs:ignore -- inline SVG. ?>
+				</a>
+			<?php endif; ?>
 			<a class="site-header__brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Home', 'woodpro' ); ?>">
 				<?php if ( is_readable( get_theme_file_path( 'assets/images/logo.svg' ) ) ) : ?>
 					<?php echo file_get_contents( get_theme_file_path( 'assets/images/logo.svg' ) ); // phpcs:ignore -- theme file. ?>
@@ -73,7 +91,8 @@ $top_right = $top_menu( 'top_right' );
 				<?php endif; ?>
 			</a>
 
-			<nav class="site-nav" id="site-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'woodpro' ); ?>">
+			<?php if ( ! $minimal ) : ?>
+			<nav class="site-nav" id="site-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'woodpro' ); ?>" data-back-label="<?php esc_attr_e( 'Back', 'woodpro' ); ?>">
 				<?php
 				wp_nav_menu( [
 					'theme_location' => 'primary',
@@ -89,6 +108,7 @@ $top_right = $top_menu( 'top_right' );
 				<span class="u-sr-accessible"><?php esc_html_e( 'Menu', 'woodpro' ); ?></span>
 				<?php echo icon( 'burger' ); // phpcs:ignore -- inline SVG. ?>
 			</button>
+			<?php endif; ?>
 		</div>
 	</div>
 </header>

@@ -1,0 +1,73 @@
+// ---------
+// 3-components
+// Gallery (hm/gallery): images 4 across (2 on phones), the caption on the left, the arrows round
+// around "3/7" on the right (fraction: hm-starter carousel.js reads --gallery-pagination).
+//   --gallery-per-view       images in view
+//   --gallery-ratio          the images
+
+@use "tools/media-queries" as media-queries;
+
+.flexi_content--gallery {
+	--gallery-pagination: fraction;
+	--gallery-per-view: 2;
+	--gallery-ratio: 3 / 2;
+	--gallery-gap: var(--default-space);
+
+	@include media-queries.mq(medium) {
+		--gallery-per-view: 4;
+	}
+
+	.swiper-slide {
+		width: calc((100% - var(--gallery-gap) * (var(--gallery-per-view) - 1)) / var(--gallery-per-view));
+
+		figure {
+			margin: 0;
+			overflow: hidden;
+			aspect-ratio: var(--gallery-ratio);
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.text {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--default-space);
+		margin-top: var(--default-space);
+
+		.left > * {
+			margin: 0;
+		}
+	}
+
+	.swiper-controls {
+		display: flex;
+		align-items: center;
+		gap: var(--default-space-s);
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 3.6rem;
+			height: 3.6rem;
+			padding: 0;
+			border-radius: 50%;
+			background-color: var(--color-black);
+			color: var(--color-white);
+		}
+	}
+
+	.swiper-pagination {
+		position: static;
+		width: auto;
+		font-size: 1.3rem;
+		font-variant-numeric: tabular-nums;
+	}
+}

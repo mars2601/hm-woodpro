@@ -1,0 +1,63 @@
+// ---------
+// 3-components
+// First-load intro (inc/intro.php, src/js/modules/intro.js). Shown only with html.is-intro (set
+// in <head> on the first page of a session); the JS removes the class at the end.
+
+.intro-loader {
+	display: none;
+}
+
+.is-intro {
+	// No scrolling during the intro. hidden (not Lenis' clip on .lenis-stopped, which wins otherwise):
+	// only hidden keeps the scrollbar's space (scrollbar-gutter, 0-settings/_layout.scss), no jump.
+	overflow: hidden !important;
+
+	.intro-loader {
+		position: fixed;
+		inset: 0;
+		z-index: 10000;
+		display: block;
+		pointer-events: none;
+		// Failsafe: if the JS never runs, the screen goes after 6s.
+		animation: intro-loader-failsafe 0s 6s forwards;
+	}
+
+	// The header logo waits hidden; the JS brings it up from 20px below after the intro's logo has gone.
+	.site-header__brand {
+		opacity: 0;
+	}
+
+	// The top bar waits at 20% (before the JS takes over: no jump); it fades in with the header logo.
+	.site-topbar {
+		opacity: .2;
+	}
+}
+
+@keyframes intro-loader-failsafe {
+	to {
+		visibility: hidden;
+	}
+}
+
+// White screen: shrinks to the top (clip-path, set by the JS), uncovering the page from the bottom.
+.intro-loader__bg {
+	position: absolute;
+	inset: 0;
+	background-color: var(--color-white);
+}
+
+// Logo, centred; the JS draws it, then it leaves 50px upwards.
+.intro-loader__logo {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: min(28rem, 60vw);
+	transform: translate(-50%, -50%);
+
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible; // the drawn lines' stroke
+	}
+}

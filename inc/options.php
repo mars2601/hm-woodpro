@@ -31,6 +31,8 @@ function footer_option( string $name ): mixed {
 		'footer_legal_links' => null, // empty: the privacy policy page (Settings › Privacy)
 		'footer_credit_text' => __( 'Site internet par', 'woodpro' ),
 		'footer_credit_link' => [ 'url' => 'https://hellomarcel.be', 'title' => 'hellomarcel.be', 'target' => '_blank' ],
+		'cta_title'          => __( 'Let’s shape your ideas.', 'woodpro' ), // call to action (inc/cta.php)
+		'cta_link'           => null, // never saved: "Your project", to the Contact – entry page (inc/cta.php)
 	];
 	$value = function_exists( 'get_field' ) ? get_field( $name, 'option' ) : null;
 	return $value ?? ( $defaults[ $name ] ?? null );

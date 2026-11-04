@@ -1,0 +1,59 @@
+// ---------
+// 3-components
+// Hero media (hm-core hm/hero-media): the image is full width, its text starts at the .container's
+// edges like the rest of the page. Same width rule as hm-starter's .container (base/_container.scss):
+// min(100% - --default-space-xl, --container-width), centred; 100% = the hero's stage (full width).
+
+// Slide change (hm-core view.js: .is-active / .is-leaving):
+// - the new image settles from 110% while it wipes in (`scale`, so hm-core's transform still applies);
+// - the next image's preview wipes in 0.2s after the image; the previous preview stays under it
+//   until it's in (hm-core hides it at once), so the box is never empty.
+.flexi_content--hero-media {
+	margin-top: -1px; // over the header's 1px bottom border, no white line above the image
+	--hero-media-zoom: 1.1;
+	--hero-media-next-delay: .2s;
+
+	.hero-media__slide img {
+		scale: var(--hero-media-zoom);
+	}
+
+	.hero-media__slide.is-active img,
+	.hero-media__slide.is-leaving img {
+		scale: 1;
+	}
+
+	.hero-media__slide.is-active img {
+		transition: scale calc(var(--hero-media-duration) * 1.5) cubic-bezier(.22, 1, .36, 1);
+	}
+
+	.hero-media__next-slide {
+		transition: clip-path 0s linear calc(var(--hero-media-duration) + var(--hero-media-next-delay));
+	}
+
+	.hero-media__next-slide.is-active {
+		transition: clip-path var(--hero-media-duration) var(--hero-media-ease) var(--hero-media-next-delay);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		--hero-media-zoom: 1;
+		--hero-media-next-delay: 0s;
+	}
+}
+
+// Text on the left (bottom left corner, hm-core): a black veil from that corner under the text, fading
+// out towards the image's middle, instead of hm-core's even darkening.
+.flexi_content--hero-media.hero-media--left {
+	--hero-media-overlay: radial-gradient(ellipse 75% 85% at 0% 100%, rgb(0 0 0 / .7), rgb(0 0 0 / .4) 45%, rgb(0 0 0 / 0) 100%);
+}
+
+// The text sits on the image: no space under it (the intro's margin-bottom, _intro.scss).
+.flexi_content--hero-media .hero-media__content .intro {
+	margin-bottom: 0;
+}
+
+.flexi_content--hero-media .hero-media__content {
+	--_container: min(100% - var(--default-space-xl, 4.8rem), var(--container-width, 152.2rem));
+
+	left: calc((100% - var(--_container)) / 2);
+	right: calc((100% - var(--_container)) / 2);
+}

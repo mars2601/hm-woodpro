@@ -1,0 +1,56 @@
+// ---------
+// 3-components
+// Map (hm/map, structure in hm-core): red pins with the logo's gradient ring, grey card, a red dot
+// before the upper title. The place sits a bit right of the middle, its label after it.
+
+.flexi_content--map {
+	--map-pin-color: var(--color-red);
+	--map-pin-ring: var(--gradient-brand);
+	--map-card-bg: var(--color-grey-light);
+	--map-bg: #e4e4e4; // the Google map's land (map_google_styles, inc/config.php)
+	
+	@media (min-width: 992px) {
+		--map-x: 56%;
+	}
+
+	.map-block__head .intro__kicker {
+		display: flex;
+		gap: var(--default-space-s);
+		align-items: center;
+
+		&::before {
+			content: "";
+			width: .6rem;
+			height: .6rem;
+			border-radius: 50%;
+			background: var(--color-burgundy);
+		}
+	}
+
+	.map-block__label-title {
+		font-size: var(--font-size-l);
+	}
+
+	.map-block__aside {
+		font-size: var(--font-size-l);
+	}
+
+	.map-block__card .intro__kicker {
+		font-weight: 500;
+		color: var(--color-grey);
+	}
+
+	.map-block__title {
+		font-size: clamp(var(--font-size-h3), 2vw, 2.8rem);
+	}
+
+	.map-block__address {
+		font-size: var(--font-size-l);
+		line-height: 1.6;
+	}
+}
+
+.theme--dark .flexi_content--map,
+.flexi_content--map.theme--dark {
+	--map-card-bg: var(--color-grey-dark);
+}

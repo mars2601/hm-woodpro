@@ -10,4 +10,24 @@
 	--container-width: 132.2rem;        // .container
 	--container-medium-width: 106rem;   // .container--medium
 	--container-small-width: 86rem;     // .container--small (also the vertical header)
+
+	// Space above and below each block (hm-starter base/_sections.scss): --space--blocks (6 / 10 /
+	// 12rem by width) on windows 1000px high and more; below, 3rem less per 100px of height
+	// missing (laptops), down to 6rem.
+	--section-space: clamp(min(6rem, var(--space--blocks)), calc(var(--space--blocks) - (1000px - 100vh) * .3), var(--space--blocks));
+}
+
+// The grid's negative margins (half of --grid-gap: 4.8rem) are wider than the container's side
+// margin on narrower screens (2.4rem), so grids stick out of the window: no horizontal scroll.
+// On <main>, not <body> (a body's overflow goes to the window and doesn't clip); `clip`, not
+// `hidden`, so sticky elements inside (sticky menu) keep working.
+main {
+	overflow-x: clip;
+}
+
+// The scrollbar's space is always kept: no sideways jump when scrolling gets locked and unlocked
+// (the intro, src/scss/3-components/_intro-loader.scss; the open mobile menu) or between short and
+// long pages.
+html {
+	scrollbar-gutter: stable;
 }

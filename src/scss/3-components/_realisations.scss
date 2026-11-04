@@ -1,0 +1,157 @@
+// ---------
+// 3-components
+// Réalisations list (archive-realisation.php): page header on a grey band, type filters as pills,
+// cards (image, "Type · Title" on a dark band) 3 per row, "load more".
+//   --realisations-gap            between the cards
+//   --realisation-card-radius     the card's corners
+//   --realisation-card-ratio      the image
+
+@use "tools/media-queries" as media-queries;
+
+.realisations-header {
+	padding: var(--default-space-xxl) 0;
+	background: var(--gradient-grey);
+	text-align: center;
+
+	&__title {
+		margin: 0;
+		font-size: var(--font-size-h1);
+	}
+
+	&__text {
+		margin: var(--default-space-s) 0 0;
+		color: var(--color-grey-dark);
+	}
+
+	// Furniture types page (templates/furniture-types.php): upper title, title, text, divider.
+	.intro {
+		align-items: center;
+		margin-bottom: 0;
+	}
+}
+
+.realisations,
+.related-realisations {
+	--realisations-gap: var(--default-space);
+	--realisation-card-radius: var(--default-space);
+	--realisation-card-ratio: 4 / 3;
+}
+
+// Furniture types page (templates/furniture-types.php): wide, low images.
+.realisations--types {
+	--realisation-card-ratio: 3 / 1;
+
+	.realisation-card__title {
+		padding: var(--default-space) var(--default-space);
+	}
+}
+
+.realisations {
+	padding: var(--default-space-xl) 0 var(--default-space-xxl);
+	scroll-margin-top: var(--header-height); // a menu type scrolls back here, under the sticky header
+
+	&__filters {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--default-space-xs);
+		margin-bottom: var(--default-space-xl);
+	}
+
+	&__filter {
+		padding: var(--default-space-xs) var(--default-space-m);
+		border: 1px solid var(--color-grey-line-light);
+		border-radius: 999px;
+		background-color: var(--color-white);
+		color: var(--color-black);
+		font-size: 1.4rem;
+		font-weight: 600;
+		text-decoration: none;
+		transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+
+		&:hover {
+			border-color: var(--color-black);
+		}
+
+		&.is-active {
+			border-color: var(--color-black);
+			background-color: var(--color-black);
+			color: var(--color-white);
+		}
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--realisations-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@include media-queries.mq(small) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		@include media-queries.mq(medium) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	&__empty {
+		text-align: center;
+	}
+
+	&__more {
+		display: flex;
+		justify-content: center;
+		margin-top: var(--default-space-xl);
+
+		&:empty {
+			display: none;
+		}
+	}
+}
+
+.realisation-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	height: 100%;
+	border-radius: var(--realisation-card-radius);
+	background-color: var(--color-black);
+	color: var(--color-white);
+	text-decoration: none;
+	box-shadow: 0 1rem 3rem rgb(0 0 0 / .08);
+
+	&__media {
+		display: block;
+		overflow: hidden;
+		aspect-ratio: var(--realisation-card-ratio);
+		background-color: var(--color-grey-light);
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transition: transform .6s ease;
+		}
+	}
+
+	&:hover img {
+		transform: scale(1.04);
+	}
+
+	&__title {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		padding: var(--default-space-l) var(--default-space);
+		font-size: var(--font-size-h5);
+		font-weight: 600;
+		letter-spacing: .02em;
+		text-align: center;
+		text-transform: uppercase;
+	}
+}

@@ -1,0 +1,313 @@
+// ---------
+// 3-components
+// Contact – steps (templates/contact-steps.php): page title, then the CF7 form in steps
+// (structure and behaviour: hm-core src/fields/steps.js, _steps.scss). Progress circles as on the
+// entry page (overlapping, later ones darker, ✓ at the end), the step in a grey card, buttons under it.
+//   --steps-card-bg / --steps-card-radius / --steps-card-padding   the step's card
+//   --steps-dot-size / --steps-dot-overlap                         the progress circles
+//   --steps-title-size                                             the step's title
+//   --steps-side-width / --steps-side-gap / --steps-side-dot-size / --steps-side-row-gap
+//                                                                  the side layout (.form-steps--side)
+
+@use "tools/media-queries" as media-queries;
+
+.contact-steps {
+	--steps-card-bg: var(--color-grey-light);
+	--steps-card-radius: var(--default-space);
+	--steps-card-padding: var(--default-space-l);
+	--steps-dot-size: 4.4rem;
+	--steps-dot-overlap: calc(var(--steps-dot-size) * -.22);
+	--steps-title-size: 2.8rem;
+	--steps-line: 1px solid var(--color-grey-line-light);
+	--field-gap: var(--default-space); // room for the error messages under the fields
+
+	padding: var(--default-space-xl) 0 var(--default-space-xxl);
+
+	@include media-queries.mq(medium) {
+		--steps-card-padding: var(--default-space-xl);
+	}
+
+	&__title {
+		margin: 0;
+		padding-bottom: var(--default-space-l);
+		margin-bottom: var(--default-space-l);
+		border-bottom: var(--steps-line);
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	.form-steps {
+		scroll-margin-top: var(--header-height); // a new step scrolls back to the progress, under the sticky header
+	}
+}
+
+/* Progress: 1 2 3 4 5 ✓ (a row over the card)
+========================================================================== */
+.contact-steps {
+	.form-steps__progress {
+		justify-content: center;
+		gap: 0;
+	}
+
+	.form-steps__dot {
+		position: relative;
+
+		+ .form-steps__dot {
+			margin-left: var(--steps-dot-overlap);
+		}
+
+		.form-steps__num {
+			position: relative;
+			box-sizing: border-box;
+			width: var(--steps-dot-size);
+			height: var(--steps-dot-size);
+			border: var(--steps-line);
+			background-color: var(--color-white);
+			// Later steps darker (--step: 0 → 1, set by steps.js).
+			color: color-mix(in srgb, var(--color-black) calc(20% + var(--step, 1) * 80%), transparent);
+			font-size: 1.8rem;
+			font-weight: 500;
+			opacity: 1;
+			transition: background-color .2s ease, color .2s ease;
+		}
+
+		&.is-done .form-steps__num {
+			color: var(--color-black);
+		}
+
+		button:hover .form-steps__num {
+			background-color: var(--color-grey-light);
+		}
+
+		&.is-current {
+			z-index: 1;
+
+			.form-steps__num {
+				border: 1px solid var(--color-black);
+				background-color: var(--color-black);
+				color: var(--color-white);
+			}
+		}
+
+		// ✓ at the end: the logo's gradient ring (as on the entry page).
+		&--end {
+			display: block;
+		}
+
+		&--end .form-steps__num {
+			border: 2px solid transparent;
+			background:
+				linear-gradient(var(--color-white), var(--color-white)) padding-box,
+				var(--gradient-brand) border-box;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				margin: auto;
+				width: 45%;
+				height: 45%;
+				background-color: var(--color-black);
+				mask: url("../../assets/icons/check.svg") center / contain no-repeat; // path from src/scss/app.scss
+			}
+		}
+	}
+
+	.form-steps__status {
+		position: static;
+		width: auto;
+		height: auto;
+		margin: var(--default-space-s) 0 var(--default-space-l);
+		clip-path: none;
+		color: var(--color-grey-dark);
+		font-size: 1.4rem;
+		text-align: center;
+		white-space: normal;
+	}
+}
+
+/* Side layout (.form-steps--side, from hm-core's 1024px): the steps in a column on the left,
+   small circles joined by a line, their titles; the card holds the step and its buttons.
+========================================================================== */
+.contact-steps {
+	--steps-side-width: 26rem;
+	--steps-side-gap: var(--default-space-xxl);
+	--steps-side-dot-size: 2.6rem;
+	--steps-side-row-gap: var(--default-space-l);
+
+	// Wider page for the column.
+	.container--small:has(.form-steps--side) {
+		--container-small-width: var(--container-medium-width);
+	}
+}
+
+@media (min-width: 1024px) {
+	.contact-steps .form-steps--side {
+		.form-steps__progress {
+			justify-content: flex-start;
+			gap: var(--steps-side-row-gap);
+			padding-top: var(--steps-card-padding);
+		}
+
+		.form-steps__dot {
+			+ .form-steps__dot {
+				margin-left: 0;
+			}
+
+			// The line down to the next circle.
+			&:not(:last-child)::after {
+				content: "";
+				position: absolute;
+				top: var(--steps-side-dot-size);
+				left: calc(var(--steps-side-dot-size) / 2);
+				height: var(--steps-side-row-gap);
+				border-left: var(--steps-line);
+			}
+
+			.form-steps__num {
+				width: var(--steps-side-dot-size);
+				height: var(--steps-side-dot-size);
+				color: var(--color-grey);
+				font-size: 1.3rem;
+				font-weight: 400;
+			}
+
+			&.is-done .form-steps__num {
+				border-color: var(--color-black);
+				color: var(--color-black);
+			}
+
+			&.is-current .form-steps__num {
+				color: var(--color-white);
+			}
+
+			// ✓: filled with the logo's gradient, a white check, its title in the gradient too.
+			&--end {
+				.form-steps__num {
+					border: 0;
+					background: var(--gradient-brand);
+
+					&::after {
+						background-color: var(--color-white);
+					}
+				}
+
+				.form-steps__label {
+					background: var(--gradient-brand);
+					background-clip: text;
+					color: transparent;
+				}
+			}
+		}
+
+		.form-steps__item {
+			gap: var(--default-space-s);
+		}
+
+		.form-steps__label {
+			font-size: 1.5rem;
+			font-weight: 600;
+			line-height: 1.3;
+		}
+
+		button.form-steps__item:hover .form-steps__label {
+			text-decoration: underline;
+		}
+
+		// The card is drawn by hm-core behind the step and its buttons.
+		.form-step {
+			padding-bottom: 0;
+			border-radius: 0;
+			background: none;
+		}
+
+		.form-steps__nav {
+			margin-top: 0;
+		}
+	}
+}
+
+/* The step: grey card
+========================================================================== */
+.contact-steps {
+	.form-step {
+		padding: var(--steps-card-padding);
+		border-radius: var(--steps-card-radius);
+		background-color: var(--steps-card-bg);
+	}
+
+	.form-step__title {
+		margin: 0;
+		font-size: var(--steps-title-size);
+	}
+
+	.form-step__intro {
+		max-width: 56rem;
+		margin: var(--default-space-xs) 0 var(--default-space);
+		color: var(--color-grey-dark);
+	}
+
+	// Upper title, title and text at the top of a card (a form in one card: bin/meet-form.php).
+	.form-step > .intro {
+		gap: 0;
+		margin-bottom: 0;
+
+		.intro__kicker {
+			margin-bottom: var(--default-space-xs);
+			color: var(--color-grey-dark);
+			font-size: 1.2rem;
+		}
+	}
+
+	// "(optional)" after a label.
+	.field__optional {
+		margin-left: var(--default-space-xxs);
+		color: var(--color-grey-dark);
+		font-weight: 400;
+	}
+
+	// A group of fields inside a step (CF7CF), under its own small title.
+	.form-step__group-title {
+		margin: var(--default-space-l) 0 0;
+		font-size: var(--font-size-h6);
+	}
+}
+
+/* Buttons, messages
+========================================================================== */
+.contact-steps {
+	.form-steps__nav {
+		margin-top: var(--default-space);
+
+		[data-step-prev] {
+			padding-inline: var(--btn-padding-x);
+			background-color: var(--btn-transparent-bg-hover);
+
+			&:disabled {
+				opacity: .5;
+				cursor: default;
+			}
+		}
+	}
+
+	.wpcf7-response-output {
+		margin: var(--default-space) 0 0;
+		padding: var(--default-space-s) var(--default-space);
+		border: var(--steps-line);
+		border-radius: var(--steps-card-radius);
+	}
+
+	.wpcf7 form.invalid .wpcf7-response-output {
+		border-color: var(--color-red);
+		color: var(--color-red);
+	}
+
+	// Sent: the message in the card's place.
+	.wpcf7 form.sent .wpcf7-response-output {
+		padding: var(--steps-card-padding);
+		border: 0;
+		background-color: var(--steps-card-bg);
+		font-size: var(--font-size-h5);
+		text-align: center;
+	}
+}

@@ -17,11 +17,48 @@ add_filter( 'hm/config', function ( array $config ) {
 	$config['dropdown_icon'] = 'carret-down'; // ⌄ on Items with SubItems, text and button (hm-core menus)
 	$config['dropdown_open'] = 'hover';       // open dropdowns on hover (click still works, touch screens click)
 	$config['dropdown_morph'] = true;         // one box slides from one Item's panel to the next
+	$config['blocks']         = array_values( array_diff( $config['blocks'], [ 'hero' ] ) ); // Hero (media) instead
+	$config['post_types']     = [ 'page', 'post', 'realisation' ]; // hm blocks in the editor of these types (inc/content.php)
+	$config['blocks'][]       = 'hero-media';  // Hero (media): page title over an image, a video or a carousel (hm-core)
 	$config['blocks'][]       = 'sticky-nav';  // Sticky menu: blocks with a menu on the left (hm-core)
+	$config['blocks'][]       = 'logos';       // Logos: intro + logos scrolling sideways (hm-core)
+	$config['blocks'][]       = 'faq';         // FAQ: intro + questions that open on click (hm-core)
+	$config['blocks'][]       = 'icon-cards';  // Icon cards: intro + cards with an icon, title and paragraph (hm-core)
+	$config['svg_uploads']    = true;          // SVG logos in the media library (cleaned on upload, hm-core inc/Svg.php)
 	$config['duo_single_image'] = true;       // Text & image: one image, no carousel
 	$config['duo_boxed']      = true;         // Text & image: Content inside a box setting (src/scss/3-components/_duo-text-image.scss)
 	$config['cards_layout']   = true;         // Cards: Alignment + Content inside boxes settings (src/scss/3-components/_cards.scss)
 	$config['intro_extras']   = true;         // block intros: upper title, paragraph, divider (src/scss/3-components/_intro.scss)
+	$config['blocks'][]       = 'duo-images';  // Image + image: two images side by side (hm-core)
+	$config['blocks'][]       = 'duo-text';    // Text + text: upper title and title, text next to it (hm-core)
+	$config['blocks'][]       = 'cta-banner';  // CTA banner: title, line, button; at the bottom of every page (inc/cta.php)
+	$config['blocks'][]       = 'map';        // Map: Google Maps, pulsing pins, address card (hm-core, src/scss/3-components/_map.scss)
+	$config['map_default']    = [ 'lat' => 50.6498, 'lng' => 5.9845, 'zoom' => 11 ]; // the atelier, Chemin des Tilleuls 26, Welkenraedt
+	// Inset until a block picks its image: placeholder, Welkenraedt's pin in % of it.
+	$config['map_inset']      = [ 'url' => get_theme_file_uri( 'assets/images/map-inset.svg' ), 'x' => 67.4, 'y' => 49.1 ];
+	// The map: Google Maps (key: Settings › General), on a click first (map_consent, default).
+	// Greys: grey land (= --map-bg, src/scss/3-components/_map.scss), white roads, dark grey motorways, grey
+	// route numbers but no street names, thick black country borders, dark place names; no points of
+	// interest or transit.
+	$style = fn( string $feature, string $element, array $stylers ) => array_filter( [ 'featureType' => $feature, 'elementType' => $element, 'stylers' => $stylers ] );
+	$config['map_google_styles'] = [
+		$style( '', '', [ [ 'saturation' => -100 ] ] ), // route shields and everything else in grey
+		$style( 'landscape', 'geometry', [ [ 'color' => '#e4e4e4' ] ] ),
+		$style( 'water', 'geometry', [ [ 'color' => '#d0d0d0' ] ] ),
+		$style( 'poi', '', [ [ 'visibility' => 'off' ] ] ),
+		$style( 'transit', '', [ [ 'visibility' => 'off' ] ] ),
+		$style( 'administrative.land_parcel', '', [ [ 'visibility' => 'off' ] ] ),
+		$style( 'administrative.country', 'geometry.stroke', [ [ 'color' => '#000000' ], [ 'weight' => 2.5 ], [ 'visibility' => 'on' ] ] ),
+		$style( 'administrative.province', 'geometry.stroke', [ [ 'color' => '#555555' ] ] ),
+		$style( 'administrative', 'labels.text.fill', [ [ 'color' => '#333333' ] ] ),
+		$style( 'administrative.neighborhood', 'labels.text.fill', [ [ 'color' => '#666666' ] ] ),
+		$style( '', 'labels.text.stroke', [ [ 'color' => '#e4e4e4' ] ] ),
+		$style( 'road', 'geometry', [ [ 'color' => '#fafafa' ] ] ),
+		$style( 'road.local', 'geometry', [ [ 'color' => '#efefef' ] ] ),
+		$style( 'road.highway', 'geometry', [ [ 'color' => '#ffffff' ] ] ),
+		$style( 'road.highway.controlled_access', 'geometry', [ [ 'color' => '#6e6e6e' ] ] ),
+		$style( 'road', 'labels.text', [ [ 'visibility' => 'off' ] ] ),
+	];
 	return $config;
 } );
 
@@ -49,7 +86,7 @@ add_action( 'after_setup_theme', function () {
  */
 add_filter( 'woodpro/header_layout', function () {
 	$page = is_singular() && function_exists( 'get_field' ) ? get_field( 'header_layout', get_queried_object_id() ) : '';
-	return in_array( $page, [ 'horizontal', 'vertical' ], true ) ? $page : get_theme_mod( 'header_layout', 'horizontal' );
+	return in_array( $page, [ 'horizontal', 'vertical' ], true ) ? $page : get_theme_mod( 'header_layout', 'vertical' );
 } );
 
 // The per-page field (ACF, registered in code: nothing to import).
@@ -76,10 +113,21 @@ add_action( 'acf/init', function () {
 				'allow_null'    => 0,
 				'return_format' => 'value',
 			],
+			[
+				'key'           => 'field_woodpro_hide_topbar',
+				'name'          => 'hide_topbar',
+				'label'         => __( 'Top bar', 'woodpro' ),
+				'message'       => __( 'Hide the top bar on this page', 'woodpro' ),
+				'instructions'  => __( 'The small bar above the logo (top menus, languages).', 'woodpro' ),
+				'type'          => 'true_false',
+				'ui'            => 0,
+				'default_value' => 0,
+			],
 		],
 		'location' => [
 			[ [ 'param' => 'post_type', 'operator' => '==', 'value' => 'page' ] ],
 			[ [ 'param' => 'post_type', 'operator' => '==', 'value' => 'post' ] ],
+			[ [ 'param' => 'post_type', 'operator' => '==', 'value' => 'realisation' ] ],
 		],
 		'position' => 'side',
 		'style'    => 'default',
@@ -92,8 +140,8 @@ add_action( 'customize_register', function ( \WP_Customize_Manager $wp_customize
 		'priority' => 30,
 	] );
 	$wp_customize->add_setting( 'header_layout', [
-		'default'           => 'horizontal',
-		'sanitize_callback' => fn( $value ) => 'vertical' === $value ? 'vertical' : 'horizontal',
+		'default'           => 'vertical',
+		'sanitize_callback' => fn( $value ) => 'horizontal' === $value ? 'horizontal' : 'vertical',
 	] );
 	$wp_customize->add_control( 'header_layout', [
 		'label'       => __( 'Layout', 'woodpro' ),

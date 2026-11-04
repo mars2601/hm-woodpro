@@ -16,6 +16,11 @@
 		align-self: center;
 	}
 
+	// Space between the title and the paragraph under it.
+	.text h2 + p {
+		margin-top: var(--default-space-s);
+	}
+
 	.image {
 		figure {
 			width: 100%;

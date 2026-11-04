@@ -17,7 +17,7 @@
 	// Solid (mixed into the background), not transparent: the logo's paths overlap, and a
 	// transparent fill would show lighter where they do.
 	--footer-watermark: color-mix(in srgb, var(--footer-fg) 6%, var(--footer-bg));
-	--footer-brand-width: 16.6rem;            // logo width, and the brand column's lines
+	--footer-brand-width: calc(3rem * 138 / 30); // logo width (as tall as the header's, viewBox 138 × 30), and the brand column's lines
 	--footer-head-height: 6.6rem;             // logo / column titles, down to the line under them
 	--footer-watermark-visible: .62;          // share of the watermark logo's height shown
 }
@@ -84,6 +84,11 @@
 
 	/* Brand column
 	========================================================================== */
+	&__brand{
+		display: flex;
+    	flex-direction: column;
+	}
+
 	&__brand &__head {
 		width: var(--footer-brand-width);
 	}
@@ -118,8 +123,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: .8rem;
-		margin-top: var(--default-space-l);
-		font-size: 1.2rem;
+		margin-top: auto;
+		font-size: 1.4rem;
 
 		// Line as wide as the logo; the text may run past it.
 		&::before {
@@ -158,5 +163,19 @@
 			transform: translateY(calc((1 - var(--reveal, 1)) * 100%));
 			will-change: transform;
 		}
+	}
+}
+
+/* Minimal footer (Contact – entry template): the big logo only, light grey on white
+========================================================================== */
+.site-footer--minimal {
+	--footer-bg: var(--color-white);
+	--footer-fg: var(--color-black);
+	// Set again: on :root it was computed from the dark colours.
+	--footer-watermark: color-mix(in srgb, var(--color-black) 6%, var(--color-white));
+	padding-top: var(--default-space-l);
+
+	.site-footer__watermark {
+		margin-top: 0;
 	}
 }

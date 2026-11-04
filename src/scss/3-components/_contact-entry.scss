@@ -1,0 +1,212 @@
+// ---------
+// 3-components
+// Contact – entry (templates/contact-entry.php): page title, then two cards ("doors") side by side,
+// a vertical line between them, lines above and below. Stacked under 992px.
+//   --door-bg / --door-radius / --door-padding   the cards
+//   --door-step-size / --door-step-overlap        the step circles and team photos
+//   --door-icon-size                              the step numbers and the check
+
+@use "tools/media-queries" as media-queries;
+
+// The page is as tall as its content (not hm-starter's .main min-height: 90vh).
+.main--contact-entry {
+	min-height: 0;
+}
+
+.contact-entry {
+	--door-bg: var(--color-grey-light);
+	--door-radius: 2.4rem;
+	--door-padding: clamp(var(--default-space), 3vw, 4rem);
+	--door-step-size: 5.2rem;
+	--door-step-overlap: calc(var(--door-step-size) * -.22);
+	--door-icon-size: 2.4rem;
+	--door-line: 1px solid var(--color-grey-line-light);
+	--door-gap: var(--door-padding); // each side of the vertical line
+
+	padding-top: var(--default-space-xl);
+
+	// Line under the title across the container; the text kept narrower (two balanced lines).
+	&__title {
+		margin: 0;
+		padding: 0 max(0px, (100% - 96rem) / 2) var(--default-space-xl);
+		border-bottom: var(--door-line);
+		line-height: 1.15;
+		text-align: center;
+		text-wrap: balance;
+
+		.u-nowrap {
+			white-space: nowrap;
+		}
+	}
+
+	&__doors {
+		display: grid;
+		gap: var(--door-gap);
+		padding: var(--door-gap) 0;
+		border-bottom: var(--door-line);
+
+		@include media-queries.mq(medium) {
+			grid-template-columns: minmax(0, 5fr) 1px minmax(0, 8fr);
+
+			// The vertical line, in the middle column.
+			&::before {
+				content: "";
+				grid-row: 1;
+				grid-column: 2;
+				border-left: var(--door-line);
+			}
+
+			.contact-door--config {
+				grid-row: 1;
+				grid-column: 1;
+			}
+
+			.contact-door--meet {
+				grid-row: 1;
+				grid-column: 3;
+			}
+		}
+	}
+}
+
+/* Cards
+========================================================================== */
+.contact-door {
+	display: flex;
+	overflow: hidden;
+	border-radius: var(--door-radius);
+	background-color: var(--door-bg);
+
+	&__body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: var(--door-padding);
+	}
+
+	&__title {
+		margin: var(--default-space-m) 0 var(--default-space);
+		font-size: clamp(var(--font-size-h3), 2vw, 2.8rem);
+
+		&:first-child {
+			margin-top: 0;
+		}
+	}
+
+	&__text {
+		max-width: 38rem;
+
+		p {
+			margin: 0;
+		}
+
+		p + p {
+			margin-top: 1em;
+		}
+	}
+
+	// Button at the bottom: both cards' buttons line up.
+	&__actions {
+		margin-top: auto;
+		padding-top: var(--default-space-m);
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	// Photo on the left half (stacked above under 992px), cover.
+	&--meet.has-image {
+		flex-direction: column;
+
+		@include media-queries.mq(small) {
+			flex-direction: row;
+		}
+	}
+
+	&__image {
+		flex: none;
+		aspect-ratio: 16 / 10;
+
+		@include media-queries.mq(small) {
+			width: 42.5%;
+			aspect-ratio: auto;
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+}
+
+/* Steps (1 2 3 4 5 ✓) and team photos: overlapping circles
+========================================================================== */
+.contact-door__steps,
+.contact-door__team {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	> li {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--door-step-size);
+		height: var(--door-step-size);
+		border-radius: 50%;
+
+		+ li {
+			margin-left: var(--door-step-overlap);
+		}
+	}
+}
+
+.contact-door__steps > li {
+	border: var(--door-line);
+	background-color: var(--color-white);
+	// Later steps darker (--step: 0 → 1, set inline).
+	color: color-mix(in srgb, var(--color-black) calc(20% + var(--step, 1) * 80%), transparent);
+	font-size: var(--door-icon-size);
+	font-weight: 500;
+	line-height: 1;
+
+	&.is-done {
+		position: relative;
+		// Gradient ring: the logo's gradient.
+		border: 2px solid transparent;
+		background:
+			linear-gradient(var(--color-white), var(--color-white)) padding-box,
+			var(--gradient-brand) border-box;
+		color: var(--color-black);
+
+		.svg-icon,
+		svg {
+			display: block;
+			width: var(--door-icon-size);
+			height: var(--door-icon-size);
+		}
+
+		svg * {
+			stroke: currentColor;
+			stroke-width: 1.6;
+		}
+	}
+}
+
+.contact-door__team > li {
+	overflow: hidden;
+	border: 2px solid var(--color-white);
+	background-color: var(--color-white);
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}

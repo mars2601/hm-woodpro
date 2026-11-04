@@ -17,4 +17,6 @@
 
 	// Logo gradient (the "d"), for accents: checks, active step…
 	--gradient-brand: linear-gradient(135deg, var(--color-orange), var(--color-red) 55%, var(--color-burgundy));
+	// Warm grey background: the Grey colour theme, the réalisations header.
+	--gradient-grey: radial-gradient(circle at 85% 15%, rgba(220, 214, 207, .55), transparent 26%), linear-gradient(135deg, #ece8e3 0%, #faf8f5 48%, #ddd6ce 100%);
 }

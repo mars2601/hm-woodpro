@@ -7,8 +7,8 @@
 	--topbar-bg: var(--color-black);
 	--topbar-fg: var(--color-white);
 	--topbar-muted: rgb(255 255 255 / .6);
-	--topbar-height: 3.2rem;
-	--topbar-font-size: 1.2rem;
+	--topbar-height: 2.8rem;
+	--topbar-font-size: 1.15rem;
 }
 
 .site-topbar {
@@ -94,7 +94,7 @@
 					width: .6rem;
 					height: .6rem;
 					border-radius: 50%;
-					background-color: var(--color-orange);
+					background-color: var(--color-black);
 				}
 			}
 		}

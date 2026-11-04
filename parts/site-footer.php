@@ -3,6 +3,7 @@
  * Site footer: logo + contact + legal, one column per top-level item of the Footer menu (its
  * sub-items are the links), and the logo again as a big watermark cut by the bottom edge.
  * Overrides hm-starter's parts/site-footer.php (loaded by its footer.php, which also calls wp_footer()).
+ * Minimal (Contact – entry template, Woodpro\minimal_chrome()): the big logo only, on a light background.
  * Left part: Appearance › Footer (ACF options page, inc/options.php). Colours: --footer-* tokens (src/scss/3-components/_footer.scss).
  *
  * The menu is read with wp_get_nav_menu_items(), not wp_nav_menu(): hm-core turns items with
@@ -55,8 +56,11 @@ $item_link = function ( WP_Post $item, string $class ): string {
 	);
 };
 ?>
-<footer class="site-footer">
+<?php \Woodpro\cta(); // the call to action of every page (inc/cta.php) ?>
+<?php $minimal = \Woodpro\minimal_chrome(); ?>
+<footer class="site-footer<?php echo $minimal ? ' site-footer--minimal' : ''; ?>">
 	<div class="container">
+		<?php if ( ! $minimal ) : ?>
 		<div class="site-footer__grid">
 			<div class="site-footer__col site-footer__brand">
 				<div class="site-footer__head">
@@ -109,6 +113,7 @@ $item_link = function ( WP_Post $item, string $class ): string {
 				</nav>
 			<?php endforeach; ?>
 		</div>
+		<?php endif; ?>
 
 		<?php if ( $logo ) : ?>
 			<div class="site-footer__watermark" aria-hidden="true"><?php echo $logo; // phpcs:ignore -- theme file. ?></div>

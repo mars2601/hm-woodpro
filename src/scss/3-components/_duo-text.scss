@@ -1,0 +1,54 @@
+// ---------
+// 3-components
+// Text + text (hm/duo-text) and the text of Text & image: the upper title in normal case ("Étape 1"),
+// lists with a check in front of each item, a line above.
+
+.flexi_content--duo-text,
+.flexi_content--duo-text-image {
+	.intro__kicker {
+		margin: 0 0 var(--default-space-xxs);
+		font-size: var(--font-size-h6);
+		font-weight: 500;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	.text ul {
+		display: flex;
+		flex-direction: column;
+		gap: var(--default-space-s);
+		margin: var(--default-space) 0 0;
+		padding: var(--default-space) 0 0;
+		border-top: 1px solid var(--color-grey-line-light);
+		list-style: none;
+
+		li {
+			--check-size: 2.4rem; // the circle; the check is half of it, in its middle
+
+			position: relative;
+			padding-left: calc(var(--check-size) + 1rem);
+
+			&::before {
+				content: "";
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: var(--check-size);
+				height: var(--check-size);
+				border-radius: 50%;
+				background-color: var(--color-grey-light);
+			}
+
+			&::after {
+				content: "";
+				position: absolute;
+				top: calc(var(--check-size) / 4);
+				left: calc(var(--check-size) / 4);
+				width: calc(var(--check-size) / 2);
+				height: calc(var(--check-size) / 2);
+				background-color: currentColor;
+				mask: url("../../assets/icons/check.svg") center / contain no-repeat; // path from src/scss/app.scss
+			}
+		}
+	}
+}
