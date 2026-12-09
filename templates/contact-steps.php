@@ -11,6 +11,9 @@
 // The form is the whole content: not wrapped in a Paragraph block (hm-core, loose blocks).
 remove_filter( 'the_content', [ HM\Core\Blocks::class, 'wrap_loose_blocks' ], 8 );
 
+// Team photos above the title (inc/contact-steps.php), as on the entry page's card.
+$team = function_exists( 'get_field' ) ? array_slice( array_filter( array_map( 'intval', (array) get_field( 'steps_team' ) ) ), 0, 4 ) : [];
+
 get_header();
 ?>
 
@@ -18,6 +21,13 @@ get_header();
 	<?php while ( have_posts() ) : the_post(); ?>
 		<div class="contact-steps">
 			<div class="container container--small">
+				<?php if ( $team ) : ?>
+					<ul class="contact-door__team contact-steps__team" data-animate="fade-up">
+						<?php foreach ( $team as $id ) : ?>
+							<li><?php echo wp_get_attachment_image( $id, 'bp-medium_cropped_square', false, [ 'loading' => 'lazy', 'sizes' => '5.2rem' ] ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
 				<h1 class="h2 contact-steps__title" data-animate="fade-up"><?php the_title(); ?></h1>
 				<div class="contact-steps__form" data-animate="fade-up">
 					<?php the_content(); ?>

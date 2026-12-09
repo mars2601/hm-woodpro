@@ -1,7 +1,7 @@
 <?php
 /**
  * Demo réalisations (more than 9: "load more" shows), with photos from the media library, their
- * fields (place = the town, made by, year, client) and, on the first one, blocks as in the design
+ * fields (place = the town, made by, client) and, on the first one, blocks as in the design
  * (Text + text, Image + image, Gallery, Text & image).
  * Found by their place on a second run: fields and the first one's blocks are reset, titles kept.
  * Delete them in Réalisations when the real ones are in.
@@ -59,7 +59,6 @@ foreach ( array_keys( $demo ) as $i => $place ) {
 	}
 	update_field( 'field_woodpro_realisation_place', $place, $id );
 	update_field( 'field_woodpro_realisation_maker', 'WOODPRO', $id );
-	update_field( 'field_woodpro_realisation_year', (string) ( 2025 - $i % 3 ), $id );
 	update_field( 'field_woodpro_realisation_client', $i % 2 ? 'particulier' : 'professionnel', $id );
 	$first = $first ?: $id;
 }

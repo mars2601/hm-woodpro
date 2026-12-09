@@ -2,7 +2,7 @@
 // 3-components
 // Footer (parts/site-footer.php): reads only the --footer-* tokens; page themes can set them in
 // 0-settings/_themes.scss.
-//   brand column (logo, contact, legal) + one column per top-level Footer menu item
+//   first column ("Home" + its links, contact, legal) + one column per top-level Footer menu item
 //   watermark: the logo again, full width, its lower half cut by the bottom edge
 
 @use "tools/media-queries" as media-queries;
@@ -10,23 +10,23 @@
 :root {
 	--footer-bg: var(--color-black);
 	--footer-fg: var(--color-white);
+	--footer-text: color-mix(in srgb, var(--footer-fg) 68%, var(--footer-bg)); // titles, links and text: light grey
 	--footer-line: var(--color-grey-line-dark);
 	--footer-muted: rgb(255 255 255 / .7);
 	--footer-accent: var(--color-orange);
-	--footer-logo: var(--color-white);        // grey letters of the logo; the "d" and "p" keep theirs
 	// Solid (mixed into the background), not transparent: the logo's paths overlap, and a
 	// transparent fill would show lighter where they do.
 	--footer-watermark: color-mix(in srgb, var(--footer-fg) 6%, var(--footer-bg));
-	--footer-brand-width: calc(3rem * 138 / 30); // logo width (as tall as the header's, viewBox 138 × 30), and the brand column's lines
-	--footer-head-height: 6.6rem;             // logo / column titles, down to the line under them
+	--footer-head-height: 6.6rem;             // column titles, down to the line under them
 	--footer-watermark-visible: .62;          // share of the watermark logo's height shown
+	--footer-align: center;                    // the columns' text and blocks: start (left) or center
 }
 
 .site-footer {
 	overflow: hidden;
 	padding-top: var(--default-space-xl);
 	background-color: var(--footer-bg);
-	color: var(--footer-fg);
+	color: var(--footer-text);
 	font-size: 1.6rem;
 	// Light text on a dark background: without this, macOS renders it a weight heavier.
 	-webkit-font-smoothing: antialiased;
@@ -49,14 +49,38 @@
 	&__grid {
 		display: grid;
 		grid-template-columns: 1fr;
+		text-align: var(--footer-align);
 		gap: var(--default-space-xl) var(--default-space-l);
 
 		@include media-queries.mq(small) {
 			grid-template-columns: repeat(2, 1fr);
 		}
 
+		// Wide screens: each column 20% of the width, under the header's Items (also 20% each); the
+		// space between them inside the columns, half on each side (a gap would add to the 20%), so
+		// their text is centred under the Item's.
 		@include media-queries.mq(large) {
-			grid-template-columns: 1.25fr repeat(3, 1fr);
+			grid-template-columns: repeat(5, 20%);
+			column-gap: 0;
+
+			> .site-footer__col {
+				padding-inline: calc(var(--default-space-l) / 2);
+			}
+		}
+	}
+
+	// Last column (parts/site-footer.php): the other menus one under the other, each with its title,
+	// line and links. Below the 5 columns (phones, tablets): the whole grid's width, its menus side
+	// by side.
+	&__col--stack {
+		display: grid;
+		gap: var(--default-space-xl) var(--default-space-l);
+
+		@include media-queries.mq(large) {
+			display: flex;
+			flex-direction: column;
+			grid-column: auto;
+			gap: var(--default-space-xl);
 		}
 	}
 
@@ -64,19 +88,22 @@
 	&__head {
 		display: flex;
 		align-items: flex-start;
+		justify-content: var(--footer-align);
 		min-height: var(--footer-head-height);
 		margin-bottom: var(--default-space-l);
 		border-bottom: 1px solid var(--footer-line);
 	}
 
 	&__title {
-		font-weight: 500;
+		font-weight: 700;
+		letter-spacing: .02em;
 	}
 
 	&__links {
 		display: flex;
 		flex-direction: column;
-		gap: 1.6rem;
+		align-items: var(--footer-align);
+		gap: 1rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -87,31 +114,22 @@
 	&__brand{
 		display: flex;
     	flex-direction: column;
+		align-items: var(--footer-align);
 	}
 
-	&__brand &__head {
-		width: var(--footer-brand-width);
+	// "Home" and its line as wide as the column, as the menu columns; its links, then the contact.
+	&__brand &__menu {
+		align-self: stretch;
+		margin-bottom: var(--default-space-xl);
 	}
 
-	&__logo {
-		display: block;
-		width: 100%;
-
-		svg {
-			display: block;
-			width: 100%;
-			height: auto;
-		}
-
-		svg :where(path[fill="#777777"]) {
-			fill: var(--footer-logo);
-		}
-	}
 
 	&__contact {
 		display: flex;
 		flex-direction: column;
+		align-items: var(--footer-align);
 		gap: 1.6rem;
+		margin-bottom: var(--default-space-l); // above the legal links' line (phones: no space pushes it down)
 		font-style: normal;
 	}
 
@@ -122,14 +140,16 @@
 	&__legal {
 		display: flex;
 		flex-direction: column;
+		align-items: var(--footer-align);
 		gap: .8rem;
+		align-self: stretch; // the column's width, for its line
 		margin-top: auto;
 		font-size: 1.4rem;
 
-		// Line as wide as the logo; the text may run past it.
+		// Line as wide as the column, as under the column titles.
 		&::before {
 			content: "";
-			width: var(--footer-brand-width);
+			width: 100%;
 			margin-bottom: calc(var(--default-space-l) - .8rem);
 			border-top: 1px solid var(--footer-line);
 		}
@@ -157,11 +177,16 @@
 			fill: var(--footer-watermark);
 		}
 
-		// Scroll reveal (src/js/modules/footer-reveal.js sets --reveal from 0 to 1): the logo rises
-		// from below the bottom edge (hidden by the overflow) to its place.
+		// Reveal (src/js/modules/footer-reveal.js): the logo rises from below the bottom edge (hidden by
+		// the overflow) to its place once it's in view, back down when it leaves, at the pace of the
+		// other motions (--motion-duration, 0-settings/_layout.scss).
 		&.is-reveal svg {
-			transform: translateY(calc((1 - var(--reveal, 1)) * 100%));
-			will-change: transform;
+			transform: translateY(100%);
+			transition: transform var(--motion-duration) var(--motion-ease);
+		}
+
+		&.is-reveal.is-shown svg {
+			transform: none;
 		}
 	}
 }

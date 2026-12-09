@@ -1,7 +1,8 @@
 <?php
 /**
- * Site footer: logo + contact + legal, one column per top-level item of the Footer menu (its
- * sub-items are the links), and the logo again as a big watermark cut by the bottom edge.
+ * Site footer: "Home" + its links + contact + legal, one column per top-level item of the Footer menu (its
+ * sub-items are the links) for the first three, then the others one under the other in the 5th
+ * column (FOOTER_COLUMNS: 5 of 20%), and the logo again as a big watermark cut by the bottom edge.
  * Overrides hm-starter's parts/site-footer.php (loaded by its footer.php, which also calls wp_footer()).
  * Minimal (Contact – entry template, Woodpro\minimal_chrome()): the big logo only, on a light background.
  * Left part: Appearance › Footer (ACF options page, inc/options.php). Colours: --footer-* tokens (src/scss/3-components/_footer.scss).
@@ -24,7 +25,22 @@ foreach ( $items as $item ) {
 	}
 }
 
+// First column: "Home" and the links of the Footer – Home menu (Appearance › Menus), else of the Sup
+// menus (parts/site-header.php), top-level items only.
+$menu_items = fn( string $location ): array => ! empty( $locations[ $location ] )
+	? array_filter( (array) wp_get_nav_menu_items( $locations[ $location ] ), fn( $item ) => ! $item->menu_item_parent )
+	: [];
+$home_links = $menu_items( 'footer_home' ) ?: array_merge( $menu_items( 'top_left' ), $menu_items( 'top_right' ) );
+
 use function Woodpro\footer_option;
+
+// Home + 3 menu columns, then a last column with the other menu items stacked.
+const FOOTER_COLUMNS = 5;
+$columns = array_values( $columns );
+$groups  = array_merge(
+	array_map( fn( $column ) => [ $column ], array_slice( $columns, 0, FOOTER_COLUMNS - 2 ) ),
+	count( $columns ) > FOOTER_COLUMNS - 2 ? [ array_slice( $columns, FOOTER_COLUMNS - 2 ) ] : []
+);
 
 $email       = (string) footer_option( 'footer_email' );
 $phone       = (string) footer_option( 'footer_phone' );
@@ -63,11 +79,18 @@ $item_link = function ( WP_Post $item, string $class ): string {
 		<?php if ( ! $minimal ) : ?>
 		<div class="site-footer__grid">
 			<div class="site-footer__col site-footer__brand">
-				<div class="site-footer__head">
-					<a class="site-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Home', 'woodpro' ); ?>">
-						<?php echo $logo ?: esc_html( get_bloginfo( 'name' ) ); // phpcs:ignore -- theme file. ?>
-					</a>
-				</div>
+				<nav class="site-footer__menu" aria-label="<?php esc_attr_e( 'Home', 'woodpro' ); ?>">
+					<div class="site-footer__head">
+						<a class="site-footer__title" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html_x( 'Home', 'footer column title, capitals as the others', 'woodpro' ); ?></a>
+					</div>
+					<?php if ( $home_links ) : ?>
+						<ul class="site-footer__links">
+							<?php foreach ( $home_links as $link ) : ?>
+								<li><?php echo $item_link( $link, 'site-footer__link' ); // phpcs:ignore -- escaped in $item_link. ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</nav>
 
 				<address class="site-footer__contact">
 					<?php if ( $email ) : ?>
@@ -98,19 +121,23 @@ $item_link = function ( WP_Post $item, string $class ): string {
 				</div>
 			</div>
 
-			<?php foreach ( $columns as $column ) : ?>
-				<nav class="site-footer__col" aria-label="<?php echo esc_attr( $column['item']->title ); ?>">
-					<div class="site-footer__head">
-						<?php echo $item_link( $column['item'], 'site-footer__title' ); // phpcs:ignore -- escaped in $item_link. ?>
-					</div>
-					<?php if ( $column['links'] ) : ?>
-						<ul class="site-footer__links">
-							<?php foreach ( $column['links'] as $link ) : ?>
-								<li><?php echo $item_link( $link, 'site-footer__link' ); // phpcs:ignore -- escaped in $item_link. ?></li>
-							<?php endforeach; ?>
-						</ul>
-					<?php endif; ?>
-				</nav>
+			<?php foreach ( $groups as $group ) : ?>
+				<div class="site-footer__col<?php echo count( $group ) > 1 ? ' site-footer__col--stack' : ''; ?>">
+					<?php foreach ( $group as $column ) : ?>
+						<nav class="site-footer__menu" aria-label="<?php echo esc_attr( $column['item']->title ); ?>">
+							<div class="site-footer__head">
+								<?php echo $item_link( $column['item'], 'site-footer__title' ); // phpcs:ignore -- escaped in $item_link. ?>
+							</div>
+							<?php if ( $column['links'] ) : ?>
+								<ul class="site-footer__links">
+									<?php foreach ( $column['links'] as $link ) : ?>
+										<li><?php echo $item_link( $link, 'site-footer__link' ); // phpcs:ignore -- escaped in $item_link. ?></li>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+						</nav>
+					<?php endforeach; ?>
+				</div>
 			<?php endforeach; ?>
 		</div>
 		<?php endif; ?>

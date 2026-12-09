@@ -1,14 +1,40 @@
 // ---------
 // 3-components
-// Top bar (parts/site-header.php): thin black bar above the header, inside the sticky .site-header.
-// Left: WPML languages + "Sup menu left"; right: "Sup menu right" (Appearance › Menus).
+// Top bar (parts/site-header.php), horizontal layout only: thin black bar above the header, inside
+// the sticky .site-header. Left: WPML languages + "Sup menu left"; right: "Sup menu right"
+// (Appearance › Menus). Vertical layout: in the logo row (_header.scss).
 
 :root {
 	--topbar-bg: var(--color-black);
 	--topbar-fg: var(--color-white);
 	--topbar-muted: rgb(255 255 255 / .6);
-	--topbar-height: 2.8rem;
-	--topbar-font-size: 1.15rem;
+	--topbar-height: var(--menu-item-height); // as tall as the menu Items (_header.scss)
+	--topbar-font-size: 1.2rem; // a size under the menu Items (1.4rem, _header.scss)
+}
+
+// Scrolled (.is-scrolled, src/js/modules/header-scroll.js): the header moves up by the bar's height,
+// so the bar slides out of view and the header stays, at the pace of the other motions
+// (--motion-duration); back at the top, the bar too.
+.site-header.is-scrolled:has(> .site-topbar) {
+	--header-shift: calc(-1 * var(--topbar-height));
+}
+
+// Mobile: no bar, its menus are at the top of the burger's panel (.site-nav__top, _header.scss);
+// nothing to slide away when scrolling.
+@media (max-width: 1023px) {
+	.site-topbar {
+		display: none;
+	}
+
+	.site-header.is-scrolled:has(> .site-topbar) {
+		--header-shift: 0px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.site-nav__top {
+		display: none;
+	}
 }
 
 .site-topbar {
@@ -30,8 +56,15 @@
 		align-items: center;
 		gap: var(--default-space);
 
+		// At least 20% wide (the header's last Item, the footer's last column), its links spread over it.
 		&--right {
+			min-width: 20%;
 			margin-left: auto;
+
+			.site-topbar__list {
+				flex: 1;
+				justify-content: space-between;
+			}
 		}
 	}
 
@@ -52,8 +85,14 @@
 		text-decoration: none;
 	}
 
-	&__list a:hover,
-	&__list a:focus-visible,
+	// As the main menu's Items (_header.scss), capitals as typed; the language panel too.
+	&__list > li > a {
+		letter-spacing: .02em;
+	}
+
+	// In the bar only (.site-topbar__list is also used by the logo row and the mobile panel, white).
+	.site-topbar__list a:hover,
+	.site-topbar__list a:focus-visible,
 	.dropdown__toggle:hover,
 	.dropdown__toggle:focus-visible {
 		color: var(--topbar-muted);
@@ -64,7 +103,8 @@
 		--dropdown-width: 12rem;
 		--dropdown-padding: .4rem;
 		--dropdown-gap: .6rem;
-		--dropdown-radius: .8rem;
+		--dropdown-radius: var(--box-radius);
+		--dropdown-offset-x: calc(-1 * (var(--dropdown-padding) + 1px + .8rem)); // same alignment, smaller panel
 
 		> li {
 			position: relative;

@@ -22,6 +22,11 @@ html {
 	--font-size-h3: 2.2rem;
 	--font-size-h2: 4rem;
 	--font-size-h1: 5rem;
+
+	// Phones: the h2 a size smaller (34px → 29px).
+	@media (max-width: 767px) {
+		--font-size-h2: 3.4rem;
+	}
 }
 
 body {

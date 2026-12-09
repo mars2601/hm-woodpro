@@ -1,13 +1,34 @@
 // ---------
 // 3-components
-// Cards block (hm/cards, `cards_layout` on): Alignment and Content inside boxes settings.
+// Cards block (hm/cards, `cards_layout` on): Alignment, Content inside boxes and Format settings.
 //   .flexi_content--align-center  intro and card content centred
 //   .flexi_content--boxed         each card is a box: image and content inside a framed card
+//   .flexi_content--format-wide   link cards, image 2/3 and title 1/3 (2:1): a box
+//   .flexi_content--format-square link cards, image 3/4 and title 1/4 (1:1): the réalisation cards' band
+
+@use "tools/media-queries" as media-queries;
 
 .flexi_content--cards {
-		--card-box-radius: 1.2rem;
+		--card-box-radius: var(--box-radius);
 		--card-box-gap: var(--default-space-s);
 		--card-box-padding: var(--default-space);
+}
+
+// Image zoom on hover, every card with an image that links (Cards block, news), as the réalisation cards
+// (_realisations.scss); the figure crops it (hm-starter base/_helpers.scss).
+:root {
+	--card-image-zoom: 1.04;
+	--card-image-zoom-duration: .6s;
+}
+
+.flexi_content--cards .card {
+	.card__img img {
+		transition: transform var(--card-image-zoom-duration) ease;
+	}
+
+	&:is(a, :has(> .card__link)):is(:hover, :focus-within) .card__img img {
+		transform: scale(var(--card-image-zoom));
+	}
 }
 
 // Same height per row: the grid cells (.card--wrapper) stretch to the tallest, the card fills its
@@ -28,7 +49,7 @@
 		height: 100%;
 	}
 
-	.card__img:has(>figure) .card__header{
+	&:not(.flexi_content--format-square, .flexi_content--format-wide) .card__img:has(>figure) .card__header {
 		margin-top: var(--default-space);
 	}
 
@@ -46,6 +67,19 @@
 
 	.links{
 		margin-top: calc(var(--default-space) * 3);
+	}
+}
+
+// Two cards only: each as wide as one of three (the home's rows), the pair centred, from the width
+// where three are side by side (hm-starter base/_grid.scss, grid-col-4); narrower, as usual.
+@include media-queries.mq("medium") {
+	.flexi_content--cards .grid:has(> .card--wrapper:first-child:nth-last-child(2)) {
+		justify-content: center;
+
+		> .card--wrapper {
+			width: calc((100% / 3) - var(--grid-gap, var(--default-space)));
+			max-width: calc((100% / 3) - var(--grid-gap, var(--default-space)));
+		}
 	}
 }
 
@@ -70,17 +104,105 @@
 	}
 }
 
-// Content inside boxes.
+// Boxes and formats: closer cards.
+.flexi_content--cards:is(.flexi_content--boxed, .flexi_content--format-square, .flexi_content--format-wide) {
+	--grid-gap: calc(var(--default-space) * 1);     // gutter between columns (.grid > [class*=grid-col])
+	--grid-row-gap: calc(var(--default-space) * 1);
+}
+
+// Content inside boxes: the image edge to edge at the top, the text inside the padding.
 .flexi_content--cards.flexi_content--boxed {
-	--grid-gap: calc(var(--default-space) * 2);     // gutter between columns (.grid > [class*=grid-col])
-	--grid-row-gap: calc(var(--default-space) * 2);
 	.card {
 		gap: var(--card-box-gap);
-		padding: var(--card-box-padding);
+		padding: 0;
 		border: var(--card-box-border);
 		border-radius: var(--card-box-radius);
 		background-color: var(--card-box-bg);
 		color: var(--card-box-color);
 		overflow: hidden;
+		transition: background-color .3s, color .3s, border-color .3s;
+	}
+
+	.card__header {
+		padding-inline: var(--card-box-padding);
+	}
+
+	// No image: the title starts inside the padding.
+	.card__img:not(:has(> figure)) {
+		padding-top: var(--card-box-padding);
+	}
+
+	.card__body {
+		padding: 0 var(--card-box-padding) var(--card-box-padding);
+	}
+
+	// No text or buttons: the title ends inside the padding.
+	.card__img:last-child {
+		padding-bottom: var(--card-box-padding);
+	}
+}
+
+// A box that links (as a whole, or behind its buttons, hm-core partials/card.php): colours reverted
+// on hover, black on the light themes, white on Black.
+.flexi_content--cards:is(.flexi_content--boxed, .flexi_content--format-wide) {
+	.card:is(a, :has(> .card__link)):is(:hover, :focus-within) {
+		--card-box-bg: var(--color-black);
+		--card-box-color: var(--color-white);
+		--btn-primary-bg: var(--color-white);
+		--btn-primary-bg-hover: var(--color-grey-light);
+		--btn-primary-color: var(--color-black);
+		--link-color: var(--color-white);
+	}
+
+	&.theme--dark .card:is(a, :has(> .card__link)):is(:hover, :focus-within),
+	.theme--dark & .card:is(a, :has(> .card__link)):is(:hover, :focus-within) {
+		--card-box-bg: var(--color-white);
+		--card-box-color: var(--color-black);
+		--btn-primary-bg: var(--color-black);
+		--btn-primary-bg-hover: var(--color-grey-dark);
+		--btn-primary-color: var(--color-white);
+		--link-color: var(--color-burgundy);
+	}
+}
+
+// Formats (structure: hm-core cards/style.scss): image and title only, the card's colours from the
+// box tokens; the square ones take the réalisation cards' band (black, white on Black).
+.flexi_content--cards:is(.flexi_content--format-square, .flexi_content--format-wide) {
+	--card-format-radius: var(--card-box-radius);
+	--card-format-title-padding: var(--default-space-xs) var(--default-space); // low bands (wide, phones)
+
+	.card {
+		--card-format-bg: var(--card-box-bg);
+		--card-format-color: var(--card-box-color);
+		--card-format-border: var(--card-box-border);
+		transition: background-color .3s, color .3s, border-color .3s, box-shadow .3s;
+	}
+
+	.card__header :is(h2, h3, h4, p) {
+		font-size: var(--font-size-h5);
+		font-weight: 600;
+		letter-spacing: .02em;
+	}
+}
+
+.flexi_content--cards.flexi_content--format-square {
+	.card {
+		--card-box-bg: var(--realisation-card-bg, var(--color-black));
+		--card-box-color: var(--realisation-card-color, var(--color-white));
+		--card-box-border: none;
+	}
+
+	// Hover (a link): white band, black text, raised; black on Black.
+	.card:is(a, :has(> .card__link)):is(:hover, :focus-within) {
+		--card-box-bg: var(--color-white);
+		--card-box-color: var(--color-black);
+		box-shadow: 0 1.2rem 2.6rem rgb(0 0 0 / .15);
+	}
+
+	&.theme--dark .card:is(a, :has(> .card__link)):is(:hover, :focus-within),
+	.theme--dark & .card:is(a, :has(> .card__link)):is(:hover, :focus-within) {
+		--card-box-bg: var(--color-black);
+		--card-box-color: var(--color-white);
+		box-shadow: none;
 	}
 }

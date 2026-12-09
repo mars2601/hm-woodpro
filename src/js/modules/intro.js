@@ -4,7 +4,7 @@ import { hm, onReady } from 'hm-starter/js/modules/core';
 /**
  * First-load intro (inc/intro.php): on html.is-intro only, i.e. the first page of a session.
  *   1. white screen
- *   2. the logo: grey letters fade in, the "d" and the "p" are drawn, each as one thick line
+ *   2. the logo: the grey letters already there, the "d" and the "p" are drawn, each as one thick line
  *   3. the logo leaves upwards while the white screen shrinks to the top, uncovering
  *      the page (the hero image) from the bottom up; the header logo comes up 20px, the top bar fades in
  * Entrance animations (hm-starter motion) wait for it: hm.hold() during evaluation.
@@ -37,8 +37,7 @@ function play( resolve ) {
 
 	const paths = [ ...svg.querySelectorAll( 'path' ) ];
 	const fill = ( p ) => ( p.getAttribute( 'fill' ) || '' ).toUpperCase();
-	const shapes = paths.filter( ( p ) => STROKES[ fill( p ) ] ); // the real "d" and "p"
-	const letters = paths.filter( ( p ) => ! shapes.includes( p ) );
+	const shapes = paths.filter( ( p ) => STROKES[ fill( p ) ] ); // the real "d" and "p"; the grey letters stay still
 
 	// One line per letter, next to its shape (same clip group), drawn with the dash offset.
 	const lines = shapes.map( ( shape ) => {
@@ -54,7 +53,6 @@ function play( resolve ) {
 		return line;
 	} );
 	gsap.set( shapes, { opacity: 0 } );
-	gsap.set( letters, { opacity: 0, y: 4 } );
 
 	const brand = document.querySelector( '.site-header__brand' );
 	// The top bar waits at 20% and fades in with the header logo.
@@ -78,8 +76,7 @@ function play( resolve ) {
 	};
 
 	const tl = gsap.timeline( { delay: 0.2, onComplete: end } );
-	tl.to( letters, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out' } )
-		.to( lines, { strokeDashoffset: 0, duration: 1.1, stagger: 0.15, ease: 'power2.inOut' }, '<' ) // with the grey letters
+	tl.to( lines, { strokeDashoffset: 0, duration: 1.1, stagger: 0.15, ease: 'power2.inOut' } )
 		// Drawn: the exact letter shapes take over from the lines (same place, same colour).
 		.set( shapes, { opacity: 1 } )
 		.set( lines, { opacity: 0 } )

@@ -23,6 +23,7 @@ function minimal_chrome(): bool {
  */
 function contact_entry_field( string $name, ?int $post_id = null ): mixed {
 	$defaults = [
+		'entry_config_image' => 0,
 		'entry_config_steps' => 5,
 		'entry_config_title' => 'Configurer mon projet',
 		'entry_config_text'  => '<p>Nous permettre de comprendre votre besoin et préparer votre demande efficacement en répondant à <strong>notre questionnaire en quelques étapes clés.</strong></p>',
@@ -59,6 +60,15 @@ add_action( 'acf/init', function () {
 				'key'   => 'field_woodpro_entry_tab_config',
 				'label' => __( 'Configure my project', 'woodpro' ),
 				'type'  => 'tab',
+			],
+			[
+				'key'           => 'field_woodpro_entry_config_image',
+				'name'          => 'entry_config_image',
+				'label'         => __( 'Image', 'woodpro' ),
+				'instructions'  => __( 'Left part of the card (portrait).', 'woodpro' ),
+				'type'          => 'image',
+				'return_format' => 'id',
+				'preview_size'  => 'medium',
 			],
 			[
 				'key'           => 'field_woodpro_entry_config_steps',

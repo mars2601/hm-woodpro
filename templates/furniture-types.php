@@ -18,7 +18,7 @@ $types = get_terms( [ 'taxonomy' => 'type-mobilier', 'hide_empty' => false ] );
 		<header class="realisations-header">
 			<div class="container container--small">
 				<div class="intro" data-animate="fade-up">
-					<p class="intro__kicker"><?php the_title(); ?></p>
+					<p class="intro__kicker"><?php echo esc_html( mb_strtoupper( get_the_title() ) ); // the page's title, in capitals (inc/capitals.php) ?></p>
 					<h1 class="realisations-header__title"><?php esc_html_e( 'Every space. Made to measure.', 'woodpro' ); ?></h1>
 					<p class="realisations-header__text"><?php esc_html_e( 'Pick the type of furniture you are interested in.', 'woodpro' ); ?></p>
 					<span class="intro__divider" aria-hidden="true"></span>

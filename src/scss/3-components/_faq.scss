@@ -1,0 +1,20 @@
+// ---------
+// 3-components
+// FAQ (hm-core hm/faq). "Intro above the questions" + centred: a smaller title, the questions in a
+// narrower column in the middle of the page.
+//   --faq-title-size     the title (2.8rem)
+//   --faq-column-width   the questions' column (--container-medium-width)
+
+.flexi_content--faq-stacked.flexi_content--align-center {
+	--faq-title-size: 2.8rem;
+	--faq-column-width: var(--container-medium-width);
+
+	.faq-block__head .intro :is(h1, h2, h3) {
+		font-size: var(--faq-title-size);
+	}
+
+	.faq-block {
+		max-width: var(--faq-column-width);
+		margin-inline: auto;
+	}
+}

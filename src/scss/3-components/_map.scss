@@ -7,7 +7,10 @@
 	--map-pin-color: var(--color-red);
 	--map-pin-ring: var(--gradient-brand);
 	--map-card-bg: var(--color-grey-light);
+	--map-radius: var(--box-radius);
+	--map-card-width: 50%; // map and card half and half
 	--map-bg: #e4e4e4; // the Google map's land (map_google_styles, inc/config.php)
+	--map-label-kicker-transform: none; // capitals as typed (inc/capitals.php)
 	
 	@media (min-width: 992px) {
 		--map-x: 56%;
@@ -40,17 +43,24 @@
 		color: var(--color-grey);
 	}
 
-	.map-block__title {
-		font-size: clamp(var(--font-size-h3), 2vw, 2.8rem);
-	}
-
-	.map-block__address {
-		font-size: var(--font-size-l);
-		line-height: 1.6;
+	// The card's text (hm-core: inner blocks, as Text & image's): the same space between a title and
+	// the paragraph under it (_duo-text-image.scss).
+	.map-block__text h2 + p {
+		margin-top: var(--default-space-s);
 	}
 }
 
+// Black theme: the card the other way round, white with black text and the light buttons/links
+// (the frame behind the map is the card's colour too).
 .theme--dark .flexi_content--map,
 .flexi_content--map.theme--dark {
-	--map-card-bg: var(--color-grey-dark);
+	--map-card-bg: var(--color-white);
+	--map-card-color: var(--color-black);
+
+	.map-block__card {
+		--btn-primary-bg: var(--color-black);
+		--btn-primary-bg-hover: var(--color-grey-dark);
+		--btn-primary-color: var(--color-white);
+		--link-color: var(--color-burgundy);
+	}
 }

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190" font-family="system-ui, sans-serif" font-size="10" fill="#555">
-	<!-- Placeholder (rough outline): Belgium, Welkenraedt at 67.4% / 49.1% (map_inset, inc/config.php). -->
-	<path d="M39.9 65.9 L72.2 48.6 L93.1 58.5 L106.5 48.6 L112.8 49.2 L120.7 44.8 L127.4 40.5 L140.4 44.8 L145.9 54.8 L156.2 53.5 L170 62.2 L161.7 69 L166.8 83.9 L176.7 87 L186.6 95.1 L182.6 101.3 L191.7 113.7 L181 125.4 L174.7 123 L166.1 146.5 L172 155.2 L169.2 161.4 L155 164.5 L148.3 156.4 L130.6 145.9 L131.4 124.2 L124.6 134.7 L103 134.7 L104.9 116.8 L84 112.4 L69 100.6 L63.5 84.5 L52.1 90.1 L42.6 83.3 L39.9 65.9 Z" fill="#e4e4e2" stroke="#9a9a98" stroke-width=".8" stroke-linejoin="round"/>
-	<text x="98" y="100" fill="#272421">Belgique</text>
-	<text x="198" y="96">Allemagne</text>
-	<text x="128" y="28">Pays-Bas</text>
-	<text x="62" y="152">France</text>
-	<text x="180" y="180">Luxembourg</text>
-</svg>

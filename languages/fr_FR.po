@@ -1,80 +1,184 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: woodpro\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hm-woodpro\n"
+"POT-Creation-Date: 2026-11-10T15:37:00+00:00\n"
+"PO-Revision-Date: 2026-11-02 16:04+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T21:21:46+00:00\n"
-"PO-Revision-Date: 2026-11-02 16:04+0100\n"
-"Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Domain: woodpro\n"
 
-#: inc/config.php:76
+#. Theme Name of the theme
+#: style.css
+msgid "Woodpro"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css
+msgid "https://hellomarcel.be/"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Woodpro, child theme of HM Starter (blocks from hm-core)."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Marcel Pirnay"
+msgstr ""
+
+#: archive-realisation.php:13
+msgid "Our completed projects."
+msgstr "Nos projets réalisés."
+
+#: archive-realisation.php:14
+msgid "Browse WOODPRO projects by furniture type and by use."
+msgstr "Retrouvez les réalisations WOODPRO par type de mobilier et par usage."
+
+#: archive-realisation.php:37
+msgid "No projects in this category yet."
+msgstr "Pas encore de réalisation dans cette catégorie."
+
+#: archive-realisation.php:43 home.php:51
+msgid "Load more"
+msgstr "VOIR PLUS"
+
+#: home.php:45
+msgid "No news yet."
+msgstr "Aucune actualité pour le moment."
+
+#: inc/config.php:90
 msgid "Sup menu left"
 msgstr "Menu supérieur gauche"
 
-#: inc/config.php:77
+#: inc/config.php:91
 msgid "Sup menu right"
 msgstr "Menu supérieur droit"
 
-#: inc/config.php:99
-#: inc/config.php:139
+#: inc/config.php:114 inc/config.php:154
 msgid "Header"
 msgstr "En-tête"
 
-#: inc/config.php:104
+#: inc/config.php:119
 msgid "Header layout"
 msgstr "Disposition de l’en-tête"
 
-#: inc/config.php:105
-msgid "Desktop only. \"Default\" uses the site setting (Appearance › Customize › Header)."
-msgstr "Ordinateur uniquement. « Par défaut » utilise le réglage du site (Apparence › Personnaliser › En-tête)."
+#: inc/config.php:120
+msgid ""
+"Desktop only. \"Default\" uses the site setting (Appearance › Customize › "
+"Header)."
+msgstr ""
+"Ordinateur uniquement. « Par défaut » utilise le réglage du site "
+"(Apparence › Personnaliser › En-tête)."
 
-#: inc/config.php:108
+#: inc/config.php:123
 msgid "Default"
 msgstr "Par défaut"
 
-#: inc/config.php:109
-#: inc/config.php:152
+#: inc/config.php:124 inc/config.php:167
 msgid "Horizontal (logo left, menu right)"
 msgstr "Horizontale (logo à gauche, menu à droite)"
 
-#: inc/config.php:110
-#: inc/config.php:153
+#: inc/config.php:125 inc/config.php:168
 msgid "Vertical (logo, then menu)"
 msgstr "Verticale (logo, puis menu)"
 
-#: inc/config.php:119
+#: inc/config.php:134
 msgid "Top bar"
 msgstr "Barre supérieure"
 
-#: inc/config.php:120
+#: inc/config.php:135
 msgid "Hide the top bar on this page"
 msgstr "Masquer la barre supérieure sur cette page"
 
-#: inc/config.php:121
+#: inc/config.php:136
 msgid "The small bar above the logo (top menus, languages)."
 msgstr "La petite barre au-dessus du logo (menus supérieurs, langues)."
 
-#: inc/config.php:147
+#: inc/config.php:162
 msgid "Layout"
 msgstr "Disposition"
 
-#: inc/config.php:148
-msgid "Default for all pages (desktop only: mobile always shows logo + burger). A page can choose another one in its sidebar, \"Header layout\"."
-msgstr "Par défaut pour toutes les pages (ordinateur uniquement : sur mobile, toujours logo + burger). Une page peut en choisir une autre dans sa barre latérale, « Disposition de l’en-tête »."
+#: inc/config.php:163
+msgid ""
+"Default for all pages (desktop only: mobile always shows logo + burger). A "
+"page can choose another one in its sidebar, \"Header layout\"."
+msgstr ""
+"Par défaut pour toutes les pages (ordinateur uniquement : sur mobile, "
+"toujours logo + burger). Une page peut en choisir une autre dans sa barre "
+"latérale, « Disposition de l’en-tête »."
 
-#: inc/content.php:13
-#: inc/content.php:15
+#. Template Name of the theme
+#: inc/contact-entry.php:57
+msgid "Contact – entry"
+msgstr ""
+
+#: inc/contact-entry.php:61
+msgid "Configure my project"
+msgstr ""
+
+#: inc/contact-entry.php:67 inc/contact-entry.php:105 inc/realisations.php:116
+msgid "Image"
+msgstr "Image"
+
+#: inc/contact-entry.php:68
+msgid "Top of the card (landscape)."
+msgstr "En haut de la carte (paysage)."
+
+#: inc/contact-entry.php:76
+msgid "Number of steps"
+msgstr ""
+
+#: inc/contact-entry.php:77
+msgid "Numbered circles before the check mark."
+msgstr ""
+
+#: inc/contact-entry.php:86 inc/contact-entry.php:123 inc/cta.php:57
+msgid "Title"
+msgstr "Titre"
+
+#: inc/contact-entry.php:90 inc/contact-entry.php:127
+msgid "Text"
+msgstr ""
+
+#: inc/contact-entry.php:94 inc/contact-entry.php:131 inc/cta.php:65
+#: inc/news.php:61
+msgid "Button"
+msgstr "Bouton"
+
+#: inc/contact-entry.php:99
+msgid "Meet Woodpro"
+msgstr ""
+
+#: inc/contact-entry.php:106
+msgid "Left part of the card (portrait)."
+msgstr ""
+
+#: inc/contact-entry.php:114 inc/contact-steps.php:27
+msgid "Team photos"
+msgstr ""
+
+#: inc/contact-entry.php:115 inc/contact-steps.php:28
+msgid "Small round portraits above the title (up to 4)."
+msgstr ""
+
+#. Template Name of the theme
+#: inc/contact-steps.php:22
+msgid "Contact – steps"
+msgstr ""
+
+#: inc/content.php:13 inc/content.php:15
 msgid "Projects"
 msgstr "Réalisations"
 
-#: inc/content.php:14
-#: inc/realisations.php:71
+#: inc/content.php:14 inc/realisations.php:71 single-realisation.php:22
 msgid "Project"
 msgstr "Réalisation"
 
@@ -127,9 +231,7 @@ msgid "Set project image"
 msgstr "Définir l’image de la réalisation"
 
 #. Template Name of the theme
-#: inc/content.php:41
-#: inc/content.php:43
-#: inc/realisations.php:264
+#: inc/content.php:41 inc/content.php:43 inc/realisations.php:266
 msgid "Furniture types"
 msgstr "Types de mobilier"
 
@@ -169,8 +271,67 @@ msgstr "Aucun type de mobilier trouvé."
 msgid "← Back to furniture types"
 msgstr "← Retour aux types de mobilier"
 
-#: inc/options.php:14
-#: inc/options.php:15
+#: inc/cta.php:15
+msgid "Your project"
+msgstr "VOTRE PROJET"
+
+#: inc/cta.php:52 inc/cta.php:76
+msgid "Call to action"
+msgstr "Appel à l’action"
+
+#: inc/cta.php:58
+msgid ""
+"At the bottom of every page. A page can have its own: add a \"CTA banner\" "
+"block to it."
+msgstr ""
+"En bas de chaque page. Une page peut avoir le sien : ajoutez-y un bloc "
+"« Bandeau CTA »."
+
+#: inc/cta.php:60 inc/options.php:34
+msgid "Let’s shape your ideas."
+msgstr "Donnons forme à vos idées."
+
+#: inc/cta.php:82
+msgid "Hide the call to action"
+msgstr "Masquer l’appel à l’action"
+
+#: inc/cta.php:83
+msgid "The banner at the bottom of the page (default: Appearance › Footer)."
+msgstr "Le bandeau en bas de la page (par défaut : Apparence › Footer)."
+
+#: inc/news.php:35 inc/realisations.php:111
+msgid "Card"
+msgstr "Carte"
+
+#: inc/news.php:40
+msgid "Leads to"
+msgstr "Mène vers"
+
+#: inc/news.php:43
+msgid "Its own page (its blocks)"
+msgstr "Sa propre page (ses blocs)"
+
+#: inc/news.php:44
+msgid "An external link (no page)"
+msgstr "Un lien externe (pas de page)"
+
+#: inc/news.php:53
+msgid "Link"
+msgstr "Lien"
+
+#: inc/news.php:54
+msgid "Opens in a new tab. Empty: the card has no button."
+msgstr "S’ouvre dans un nouvel onglet. Vide : la carte n’a pas de bouton."
+
+#: inc/news.php:62
+msgid "The card's text is the Excerpt (below)."
+msgstr "Le texte de la carte est l’Extrait (plus bas)."
+
+#: inc/news.php:64 inc/news.php:135
+msgid "Read the article"
+msgstr "LIRE L’ARTICLE"
+
+#: inc/options.php:14 inc/options.php:15
 msgid "Footer"
 msgstr "Pied de page"
 
@@ -178,79 +339,25 @@ msgstr "Pied de page"
 msgid "Site internet par"
 msgstr "Site internet par"
 
-#: parts/site-footer.php:67
-#: parts/site-header.php:86
-msgid "Home"
-msgstr "Accueil"
-
-#: parts/site-header.php:55
-msgid "Language:"
-msgstr "Langue :"
-
-#: parts/site-header.php:69
-msgid "Top menu left"
-msgstr "Menu supérieur gauche"
-
-#: parts/site-header.php:73
-msgid "Top menu right"
-msgstr "Menu supérieur droit"
-
-#: parts/site-header.php:95
-msgid "Main navigation"
-msgstr "Navigation principale"
-
-#: parts/site-header.php:82
-#: parts/site-header.php:95
-msgid "Back"
-msgstr "Retour"
-
-#: parts/site-header.php:108
-msgid "Menu"
-msgstr "Menu"
-
-#: archive-realisation.php:13
-msgid "Our completed projects."
-msgstr "Nos projets réalisés."
-
-#: archive-realisation.php:14
-msgid "Browse WOODPRO projects by furniture type and by use."
-msgstr "Retrouvez les réalisations WOODPRO par type de mobilier et par usage."
-
-#: archive-realisation.php:37
-msgid "No projects in this category yet."
-msgstr "Pas encore de réalisation dans cette catégorie."
-
-#: archive-realisation.php:43
-msgid "Load more"
-msgstr "Voir plus"
-
-#: inc/realisations.php:259
-msgid "All"
-msgstr "Toutes"
-
-#: inc/realisations.php:73
-#: inc/realisations.php:173
+#: inc/realisations.php:73 inc/realisations.php:174
 msgid "Design"
 msgstr "Conception"
 
-#: inc/realisations.php:74
-#: inc/realisations.php:174
+#: inc/realisations.php:73
+msgid "Who designed it (architect, designer…)."
+msgstr "Qui l’a conçu (architecte, designer…)."
+
+#: inc/realisations.php:74 inc/realisations.php:175
 msgid "Made by"
 msgstr "Réalisation"
 
-#: inc/realisations.php:75
-#: inc/realisations.php:175
+#: inc/realisations.php:75 inc/realisations.php:177
 msgid "Place"
 msgstr "Lieu"
 
-#: inc/realisations.php:176
-msgid "Type"
-msgstr "Type"
-
-#: inc/realisations.php:76
-#: inc/realisations.php:177
-msgid "Year"
-msgstr "Année"
+#: inc/realisations.php:75
+msgid "Town: also on the cards."
+msgstr "Localité : aussi sur les cartes."
 
 #: inc/realisations.php:80
 msgid "Client"
@@ -268,131 +375,72 @@ msgstr "Professionnel"
 msgid "Other projects"
 msgstr "Autres réalisations"
 
-#: inc/realisations.php:73
-msgid "Who designed it (architect, designer…)."
-msgstr "Qui l’a conçu (architecte, designer…)."
-
-#: inc/realisations.php:75
-msgid "Town: also on the cards."
-msgstr "Localité : aussi sur les cartes."
-
 #: inc/realisations.php:94
-msgid "Shown at the bottom (up to 3). Left empty or short: filled with projects of the same type, then others."
-msgstr "Affichées en bas de page (3 maximum). Vide ou incomplet : complété par des réalisations du même type, puis d’autres."
+msgid ""
+"Shown at the bottom (up to 3). Left empty or short: filled with projects of "
+"the same type, then others."
+msgstr ""
+"Affichées en bas de page (3 maximum). Vide ou incomplet : complété par des "
+"réalisations du même type, puis d’autres."
 
-#: single-realisation.php:48
+#: inc/realisations.php:117
+msgid ""
+"Its card on the Furniture types page. Empty: the image of its latest project."
+msgstr ""
+"Sa carte sur la page Types de mobilier. Vide : l’image de sa dernière "
+"réalisation."
+
+#: inc/realisations.php:176
+msgid "Type"
+msgstr "Type"
+
+#: inc/realisations.php:261
+msgid "All"
+msgstr "Toutes"
+
+#: parts/site-footer.php:76 parts/site-header.php:87
+msgid "Home"
+msgstr "Accueil"
+
+#: parts/site-header.php:56
+msgid "Language:"
+msgstr "Langue :"
+
+#: parts/site-header.php:70
+msgid "Top menu left"
+msgstr "Menu supérieur gauche"
+
+#: parts/site-header.php:74
+msgid "Top menu right"
+msgstr "Menu supérieur droit"
+
+#: parts/site-header.php:83 parts/site-header.php:96
+msgid "Back"
+msgstr "Retour"
+
+#: parts/site-header.php:96
+msgid "Main navigation"
+msgstr "Navigation principale"
+
+#: parts/site-header.php:109
+msgid "Menu"
+msgstr "Menu"
+
+#: single-realisation.php:49
 msgid "Other projects you may like"
 msgstr "Autres réalisations qui pourraient vous intéresser"
 
-#. Theme Name of the theme
-#: style.css
-msgid "Woodpro"
-msgstr ""
-
-#. Theme URI of the theme
-#. Author URI of the theme
-#: style.css
-msgid "https://hellomarcel.be/"
-msgstr ""
-
-#. Description of the theme
-#: style.css
-msgid "Woodpro, child theme of HM Starter (blocks from hm-core)."
-msgstr ""
-
-#. Author of the theme
-#: style.css
-msgid "Marcel Pirnay"
-msgstr ""
-
-#. Template Name of the theme
-#: inc/contact-entry.php:56
-msgid "Contact – entry"
-msgstr ""
-
-#: inc/contact-entry.php:60
-msgid "Configure my project"
-msgstr ""
-
-#: inc/contact-entry.php:66
-msgid "Number of steps"
-msgstr ""
-
-#: inc/contact-entry.php:67
-msgid "Numbered circles before the check mark."
-msgstr ""
-
-#: inc/contact-entry.php:76
-#: inc/contact-entry.php:113
-#: inc/cta.php:57
-msgid "Title"
-msgstr "Titre"
-
-#: inc/contact-entry.php:80
-#: inc/contact-entry.php:117
-msgid "Text"
-msgstr ""
-
-#: inc/contact-entry.php:84
-#: inc/contact-entry.php:121
-#: inc/cta.php:65
-msgid "Button"
-msgstr "Bouton"
-
-#: inc/contact-entry.php:89
-msgid "Meet Woodpro"
-msgstr ""
-
-#: inc/contact-entry.php:95
-#: inc/realisations.php:116
-msgid "Image"
-msgstr "Image"
-
-#: inc/contact-entry.php:96
-msgid "Left part of the card (portrait)."
-msgstr ""
-
-#: inc/contact-entry.php:104
-msgid "Team photos"
-msgstr ""
-
-#: inc/contact-entry.php:105
-msgid "Small round portraits above the title (up to 4)."
-msgstr ""
-
-#: inc/cta.php:15
-msgid "Your project"
-msgstr "Votre projet"
-
-#: inc/cta.php:52
-#: inc/cta.php:76
-msgid "Call to action"
-msgstr "Appel à l’action"
-
-#: inc/cta.php:58
-msgid "At the bottom of every page. A page can have its own: add a \"CTA banner\" block to it."
-msgstr "En bas de chaque page. Une page peut avoir le sien : ajoutez-y un bloc « Bandeau CTA »."
-
-#: inc/cta.php:60
-#: inc/options.php:34
-msgid "Let’s shape your ideas."
-msgstr "Donnons forme à vos idées."
-
-#: inc/cta.php:82
-msgid "Hide the call to action"
-msgstr "Masquer l’appel à l’action"
-
-#: inc/cta.php:83
-msgid "The banner at the bottom of the page (default: Appearance › Footer)."
-msgstr "Le bandeau en bas de la page (par défaut : Apparence › Footer)."
-
 #: templates/contact-entry.php:20
 msgid "Continue"
-msgstr ""
+msgstr "CONTINUER"
 
-#. Template Name of the theme
-msgid "Contact – steps"
-msgstr ""
+#: templates/furniture-types.php:22
+msgid "Every space. Made to measure."
+msgstr "Chaque espace. Sur mesure."
+
+#: templates/furniture-types.php:23
+msgid "Pick the type of furniture you are interested in."
+msgstr "Choisissez directement le type de mobilier qui vous intéresse."
 
 #: theme.json
 msgctxt "Color name"
@@ -449,18 +497,23 @@ msgctxt "Font family name"
 msgid "Work Sans"
 msgstr ""
 
-#: inc/realisations.php:111
-msgid "Card"
-msgstr "Carte"
+msgid "Footer – Home"
+msgstr "Pied de page – Accueil"
 
-#: inc/realisations.php:117
-msgid "Its card on the Furniture types page. Empty: the image of its latest project."
-msgstr "Sa carte sur la page Types de mobilier. Vide : l’image de sa dernière réalisation."
+#: inc/realisations.php
+msgid "Projects page"
+msgstr "Page des réalisations"
 
-#: templates/furniture-types.php:22
-msgid "Every space. Made to measure."
-msgstr "Chaque espace. Sur mesure."
+#: inc/realisations.php
+msgid "Its address becomes the projects list's, its blocks are shown above the cards."
+msgstr "Son adresse devient celle de la liste des réalisations, ses blocs s’affichent au-dessus des cartes."
 
-#: templates/furniture-types.php:23
-msgid "Pick the type of furniture you are interested in."
-msgstr "Choisissez directement le type de mobilier qui vous intéresse."
+#: parts/site-footer.php
+msgctxt "footer column title, capitals as the others"
+msgid "Home"
+msgstr "ACCUEIL"
+
+#: single-realisation.php
+msgctxt "kicker above the title, in capitals"
+msgid "Project"
+msgstr "RÉALISATION"

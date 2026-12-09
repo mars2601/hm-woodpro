@@ -13,11 +13,14 @@ add_filter( 'hm/config', function ( array $config ) {
 		'grey'  => 'Grey',
 	];
 	$config['icons_path']   = 'assets/icons';
+	$config['icons']['arrow-down'] = 'Arrow down'; // buttons to a section lower on the page (Jobs: "Poste vacant")
 	$config['field_labels'] = 'static'; // labels above the fields (Figma forms)
 	$config['dropdown_icon'] = 'carret-down'; // ⌄ on Items with SubItems, text and button (hm-core menus)
 	$config['dropdown_open'] = 'hover';       // open dropdowns on hover (click still works, touch screens click)
 	$config['dropdown_morph'] = true;         // one box slides from one Item's panel to the next
-	$config['blocks']         = array_values( array_diff( $config['blocks'], [ 'hero' ] ) ); // Hero (media) instead
+	// Hero (media) instead of Hero; no Horizontal card, Call to action (CTA banner instead) or Form
+	// (the contact forms are the theme's own, inc/forms.php).
+	$config['blocks']         = array_values( array_diff( $config['blocks'], [ 'hero', 'card-horizontal', 'cta', 'form' ] ) );
 	$config['post_types']     = [ 'page', 'post', 'realisation' ]; // hm blocks in the editor of these types (inc/content.php)
 	$config['blocks'][]       = 'hero-media';  // Hero (media): page title over an image, a video or a carousel (hm-core)
 	$config['blocks'][]       = 'sticky-nav';  // Sticky menu: blocks with a menu on the left (hm-core)
@@ -32,10 +35,24 @@ add_filter( 'hm/config', function ( array $config ) {
 	$config['blocks'][]       = 'duo-images';  // Image + image: two images side by side (hm-core)
 	$config['blocks'][]       = 'duo-text';    // Text + text: upper title and title, text next to it (hm-core)
 	$config['blocks'][]       = 'cta-banner';  // CTA banner: title, line, button; at the bottom of every page (inc/cta.php)
+	$config['blocks'][]       = 'posts';      // Posts grid: 3, 4 or 6 réalisations + "all" button (hm-core, card: hm/partials/post-card-realisation.php)
+	$config['post_grid_types'] = [ 'realisation' => 'Projects' ];
+	$config['hero_media_opening'] = false;     // Hero (media): full size at once, no opening from a small frame
+	$config['hero_media_nav'] = 'dots';        // Hero (media) carousel: one dot per image under the text, no preview
+	$config['hero_media_scroll'] = true;       // Hero (media): the arrow at the bottom inviting to scroll down,
+	$config['hero_media_scroll_icon'] = 'carret-down'; // the menus' ⌄
+	$config['blocks'][]       = 'intro';      // Intro: an intro on its own, above blocks without one (hm-core)
 	$config['blocks'][]       = 'map';        // Map: Google Maps, pulsing pins, address card (hm-core, src/scss/3-components/_map.scss)
 	$config['map_default']    = [ 'lat' => 50.6498, 'lng' => 5.9845, 'zoom' => 11 ]; // the atelier, Chemin des Tilleuls 26, Welkenraedt
-	// Inset until a block picks its image: placeholder, Welkenraedt's pin in % of it.
-	$config['map_inset']      = [ 'url' => get_theme_file_uri( 'assets/images/map-inset.svg' ), 'x' => 67.4, 'y' => 49.1 ];
+	// Inset until a block picks its image: Belgium and its neighbours, Welkenraedt's pin in % of it.
+	// Shown 73–250px wide (30% of the map): 260px (1x, mobile) and 476px (retina) files.
+	$config['map_inset']      = [
+		'url'    => get_theme_file_uri( 'assets/images/map-inset-476.webp' ),
+		'srcset' => get_theme_file_uri( 'assets/images/map-inset-260.webp' ) . ' 260w, ' . get_theme_file_uri( 'assets/images/map-inset-476.webp' ) . ' 476w',
+		'sizes'  => '(min-width: 1440px) 250px, (min-width: 1024px) 18vw, 25vw',
+		'x'      => 61.5,
+		'y'      => 52,
+	];
 	// The map: Google Maps (key: Settings › General), on a click first (map_consent, default).
 	// Greys: grey land (= --map-bg, src/scss/3-components/_map.scss), white roads, dark grey motorways, grey
 	// route numbers but no street names, thick black country borders, dark place names; no points of
@@ -73,8 +90,9 @@ add_filter( 'hm_starter/page_theme', fn() => 'default' );
  */
 add_action( 'after_setup_theme', function () {
 	register_nav_menus( [
-		'top_left'  => __( 'Sup menu left', 'woodpro' ),
-		'top_right' => __( 'Sup menu right', 'woodpro' ),
+		'top_left'    => __( 'Sup menu left', 'woodpro' ),
+		'top_right'   => __( 'Sup menu right', 'woodpro' ),
+		'footer_home' => __( 'Footer – Home', 'woodpro' ), // the footer's first column (else the Sup menus)
 	] );
 }, 20 );
 
@@ -85,7 +103,8 @@ add_action( 'after_setup_theme', function () {
  * Per page: the "Header layout" field in the page's sidebar (Default / Horizontal / Vertical).
  */
 add_filter( 'woodpro/header_layout', function () {
-	$page = is_singular() && function_exists( 'get_field' ) ? get_field( 'header_layout', get_queried_object_id() ) : '';
+	$id   = settings_post_id(); // the page shown, or the news page (inc/news.php)
+	$page = $id && function_exists( 'get_field' ) ? get_field( 'header_layout', $id ) : '';
 	return in_array( $page, [ 'horizontal', 'vertical' ], true ) ? $page : get_theme_mod( 'header_layout', 'vertical' );
 } );
 

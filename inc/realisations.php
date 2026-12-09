@@ -3,8 +3,12 @@
  * Réalisations list: /realisations/ (all) and /type-de-mobilier/{slug}/ (one type), both shown
  * by archive-realisation.php: page header, type filters, cards, "load more".
  * 9 per page; the filters and "load more" are links (pages work without JS), src/js/modules/
- * realisations.js loads them in place.
+ * list.js loads them in place.
  * Types in the Mobilier menu: bin/realisations-menu.php.
+ *
+ * The list's page (Settings › Reading, "Réalisations page"): a page whose address the list takes
+ * (/{its slug}/) and whose blocks it shows above the cards, as the news page (home.php); its title
+ * and Excerpt above them (unless they start with a hero). Without one: /realisations/ and a set title.
  *
  * One réalisation (single-realisation.php): hero, characteristics (fields below), its blocks, then
  * "other réalisations" (picked in the Related field, filled up with the same type, then others).
@@ -13,6 +17,57 @@
 namespace Woodpro;
 
 const REALISATIONS_PER_PAGE = 9;
+const REALISATIONS_PAGE     = 'woodpro_page_for_realisations';
+
+/**
+ * The list's page (Settings › Reading), in the current language (WPML). Null when none is set.
+ */
+function realisations_page(): ?\WP_Post {
+	$id   = (int) apply_filters( 'wpml_object_id', (int) get_option( REALISATIONS_PAGE ), 'page', true );
+	$page = $id ? get_post( $id ) : null;
+	return $page && 'page' === $page->post_type && 'publish' === $page->post_status ? $page : null;
+}
+
+/**
+ * The list's address (inc/content.php, has_archive): the page's path, else "realisations".
+ */
+function realisations_slug(): string {
+	$id = (int) get_option( REALISATIONS_PAGE );
+	return ( $id && 'publish' === get_post_status( $id ) ? get_page_uri( $id ) : '' ) ?: 'realisations';
+}
+
+// Pages have an Excerpt (the Réalisations page's text under its title).
+add_action( 'init', fn() => add_post_type_support( 'page', 'excerpt' ) );
+
+// Settings › Reading: the list's page, under the posts page.
+add_action( 'admin_init', function () {
+	register_setting( 'reading', REALISATIONS_PAGE, [ 'type' => 'integer', 'sanitize_callback' => 'absint', 'default' => 0 ] );
+	add_settings_field( REALISATIONS_PAGE, __( 'Projects page', 'woodpro' ), function () {
+		wp_dropdown_pages( [
+			'name'              => REALISATIONS_PAGE,
+			'selected'          => (int) get_option( REALISATIONS_PAGE ),
+			'show_option_none'  => __( '&mdash; Select &mdash;' ), // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- core string.
+			'option_none_value' => 0,
+		] );
+		echo '<p class="description">' . esc_html__( 'Its address becomes the projects list\'s, its blocks are shown above the cards.', 'woodpro' ) . '</p>';
+	}, 'reading' );
+} );
+
+// The address follows the page: new rules when it's changed, or its slug or parent.
+add_action( 'update_option_' . REALISATIONS_PAGE, fn() => delete_option( 'rewrite_rules' ) );
+add_action( 'post_updated', function ( int $id, \WP_Post $after, \WP_Post $before ) {
+	if ( $id === (int) get_option( REALISATIONS_PAGE ) && ( $after->post_name !== $before->post_name || $after->post_parent !== $before->post_parent || $after->post_status !== $before->post_status ) ) {
+		delete_option( 'rewrite_rules' );
+	}
+}, 10, 3 );
+
+// Pages list: "Projects page" next to its title, as "Posts Page".
+add_filter( 'display_post_states', function ( array $states, \WP_Post $post ): array {
+	if ( 'page' === $post->post_type && (int) apply_filters( 'wpml_object_id', (int) get_option( REALISATIONS_PAGE ), 'page', true ) === $post->ID ) {
+		$states['woodpro_realisations'] = __( 'Projects page', 'woodpro' );
+	}
+	return $states;
+}, 10, 2 );
 
 add_action( 'pre_get_posts', function ( \WP_Query $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {
@@ -73,7 +128,6 @@ add_action( 'acf/init', function () {
 			$text( 'conception', __( 'Design', 'woodpro' ), __( 'Who designed it (architect, designer…).', 'woodpro' ) ),
 			$text( 'maker', __( 'Made by', 'woodpro' ), '', 'WOODPRO' ),
 			$text( 'place', __( 'Place', 'woodpro' ), __( 'Town: also on the cards.', 'woodpro' ) ),
-			$text( 'year', __( 'Year', 'woodpro' ) ),
 			[
 				'key'           => 'field_woodpro_realisation_client',
 				'name'          => 'realisation_client',
@@ -166,15 +220,15 @@ function realisation_types( ?int $post_id = null ): array {
 }
 
 /**
- * The characteristics under the hero: label => value (empty ones left out).
+ * The characteristics under the hero, in this order: Conception, Réalisation, Type, Lieu (label =>
+ * value, empty ones left out).
  */
 function realisation_specs( ?int $post_id = null ): array {
 	return array_filter( [
 		__( 'Design', 'woodpro' )  => (string) realisation_field( 'conception', $post_id ),
 		__( 'Made by', 'woodpro' ) => (string) realisation_field( 'maker', $post_id ),
-		__( 'Place', 'woodpro' )   => (string) realisation_field( 'place', $post_id ),
 		__( 'Type', 'woodpro' )    => implode( ', ', realisation_types( $post_id ) ),
-		__( 'Year', 'woodpro' )    => (string) realisation_field( 'year', $post_id ),
+		__( 'Place', 'woodpro' )   => (string) realisation_field( 'place', $post_id ),
 	], fn( $value ) => '' !== trim( $value ) );
 }
 
@@ -185,7 +239,9 @@ function realisation_specs( ?int $post_id = null ): array {
  */
 function realisation_related( ?int $post_id = null, int $count = REALISATIONS_RELATED ): array {
 	$post_id = $post_id ?? get_the_ID();
-	$ids     = array_values( array_filter( (array) realisation_field( 'related', $post_id ), fn( $id ) => 'publish' === get_post_status( $id ) ) );
+	// The field left empty is '' (not []): only real IDs, or get_post_status( 0 ) would read the current post.
+	$ids     = array_map( 'intval', (array) realisation_field( 'related', $post_id ) );
+	$ids     = array_values( array_filter( $ids, fn( $id ) => $id > 0 && 'publish' === get_post_status( $id ) ) );
 	$types   = wp_get_post_terms( $post_id, 'type-mobilier', [ 'fields' => 'ids' ] );
 	$queries = [
 		is_wp_error( $types ) || ! $types ? null : [ [ 'taxonomy' => 'type-mobilier', 'terms' => $types ] ],

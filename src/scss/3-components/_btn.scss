@@ -12,16 +12,25 @@
 	--btn-border-width: 1px;
 
 	--btn-font-family: var(--wp--preset--font-family--primary);
-	--btn-font-size: 1.6rem;
-	--btn-font-size-small: 1.3rem;
-	--btn-font-weight: 500;
+	--btn-font-size: 1.4rem;        // a size smaller (as the menu Items, _header.scss)
+	--btn-font-size-small: 1.2rem;
+	--btn-font-weight: 600;
+	--btn-text-transform: none;     // capitals as typed (inc/capitals.php)
+	--btn-letter-spacing: .02em;
 
-	--btn-icon-size: 1.4rem;
-	--btn-icon-stroke-width: 1.5;
+	--btn-icon-size: 1rem;
+	--btn-icon-size-only: 1rem;     // icon-only buttons (menu button's arrow, hero arrows) and the menu's ⌄ (_header.scss)
+	--btn-icon-stroke-width: 4;
 
 	--btn-primary-bg: var(--color-black);
 	--btn-primary-bg-hover: var(--color-grey-dark);
 	--btn-primary-color: var(--color-white);
 	--btn-transparent-color: currentColor;
 	--btn-transparent-bg-hover: rgb(0 0 0 / .06);
+}
+
+// Hover text = the button's text colour where it's used: white buttons (Black theme, hero, CTA banner)
+// keep their black text on hover. (On :root, hm-starter's default took the root's white.)
+.btn {
+	--btn-primary-color-hover: var(--btn-primary-color);
 }

@@ -2,14 +2,34 @@
 // 3-components
 // Réalisations list (archive-realisation.php): page header on a grey band, type filters as pills,
 // cards (image, "Type · Title" on a dark band) 3 per row, "load more".
+// The page header is also the News page's (home.php); the cards also hm-core's Posts grid (hm/posts).
 //   --realisations-gap            between the cards
 //   --realisation-card-radius     the card's corners
 //   --realisation-card-ratio      the image
+//   --realisation-card-bg / --realisation-card-color   the band under the image (black / white;
+//                                 the Black colour theme turns it white, 0-settings/_themes.scss)
+//   --realisation-card-bg-hover / --realisation-card-color-hover   the band on hover (white / black)
 
 @use "tools/media-queries" as media-queries;
 
+// Page title banners, all the same height (--page-banner-height, the réalisations list's): this header
+// (réalisations, furniture types, news, a news), and a page's first block when it holds the page's
+// title (an h1 in its intro, e.g. Icon cards; not the image heroes). The content centred in it; a long
+// title makes it taller.
+:root {
+	--page-banner-height: 23.4rem;
+}
+
+.realisations-header,
+.main > .flexi_content:first-child:not(.flexi_content--hero-media, .flexi_content--hero):has(> .container > .intro h1, > .container > .text.intro h1) {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: var(--page-banner-height);
+	padding-block: var(--default-space);
+}
+
 .realisations-header {
-	padding: var(--default-space-xxl) 0;
 	background: var(--gradient-grey);
 	text-align: center;
 
@@ -31,18 +51,40 @@
 }
 
 .realisations,
-.related-realisations {
+.related-realisations,
+.flexi_content--posts {
 	--realisations-gap: var(--default-space);
-	--realisation-card-radius: var(--default-space);
+	--posts-grid-gap: var(--realisations-gap); // hm-core's Posts grid (the réalisations' cards)
+	--realisation-card-radius: var(--box-radius);
 	--realisation-card-ratio: 4 / 3;
 }
 
-// Furniture types page (templates/furniture-types.php): wide, low images.
+// hm-core's Posts grid: space above and below the cards, as the Cards block's grid (_cards.scss).
+.flexi_content--posts .posts-grid {
+	padding: calc(var(--default-space) * 2) 0;
+}
+
+// Furniture types page (templates/furniture-types.php): the Cards block's Wide format (_cards.scss) on
+// the grey band, white boxes: card 2:1, image 2/3 (3:1), title 1/3; black on hover.
 .realisations--types {
 	--realisation-card-ratio: 3 / 1;
+	--realisation-card-bg: var(--color-white);
+	--realisation-card-color: var(--color-black);
+	--realisation-card-bg-hover: var(--color-black);
+	--realisation-card-color-hover: var(--color-white);
+	background: var(--gradient-grey);
+
+	.realisation-card {
+		aspect-ratio: 2;
+		box-shadow: none;
+
+		&:is(:hover, :focus-visible) {
+			box-shadow: none;
+		}
+	}
 
 	.realisation-card__title {
-		padding: var(--default-space) var(--default-space);
+		padding: var(--default-space-xs) var(--default-space);
 	}
 }
 
@@ -118,8 +160,8 @@
 	overflow: hidden;
 	height: 100%;
 	border-radius: var(--realisation-card-radius);
-	background-color: var(--color-black);
-	color: var(--color-white);
+	background-color: var(--realisation-card-bg, var(--color-black));
+	color: var(--realisation-card-color, var(--color-white));
 	text-decoration: none;
 	box-shadow: 0 1rem 3rem rgb(0 0 0 / .08);
 
@@ -134,12 +176,22 @@
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
-			transition: transform .6s ease;
+			transition: transform var(--card-image-zoom-duration) ease; // as every card (_cards.scss)
 		}
 	}
 
 	&:hover img {
-		transform: scale(1.04);
+		transform: scale(var(--card-image-zoom));
+	}
+
+	// Hover: the band turns white, black text (as the Cards' Square format, _cards.scss); on Black,
+	// where it's white, it turns black.
+	transition: background-color .3s, color .3s, box-shadow .3s;
+
+	&:is(:hover, :focus-visible) {
+		background-color: var(--realisation-card-bg-hover, var(--color-white));
+		color: var(--realisation-card-color-hover, var(--color-black));
+		box-shadow: 0 1.2rem 2.6rem rgb(0 0 0 / .15);
 	}
 
 	&__title {
@@ -152,6 +204,6 @@
 		font-weight: 600;
 		letter-spacing: .02em;
 		text-align: center;
-		text-transform: uppercase;
+		text-transform: uppercase; // "type · place", put together by the code: nobody types it (inc/capitals.php)
 	}
 }

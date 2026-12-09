@@ -40,12 +40,30 @@
 		}
 	}
 
-	// Box: on the container (the block's only child), so it keeps the container's width.
-	&.flexi_content--boxed > * {
-		padding: var(--duo-box-padding, var(--default-space-l));
-		border: var(--duo-box-border, 1px solid var(--color-grey-line-light));
-		border-radius: var(--duo-box-radius, 1.2rem);
-		background-color: var(--duo-box-bg, transparent);
-		color: var(--duo-box-color, inherit);
+	// Box: on the container (the block's only child), so it keeps the container's width. The image
+	// edge to edge on its side (its full height, cropped), the text inside the padding.
+	&.flexi_content--boxed {
+		> * {
+			padding: 0;
+			overflow: hidden;
+			border: var(--duo-box-border, 1px solid var(--color-grey-line-light));
+			border-radius: var(--duo-box-radius, var(--box-radius));
+			background-color: var(--duo-box-bg, transparent);
+			color: var(--duo-box-color, inherit);
+		}
+
+		.grid {
+			--grid-gap: 0px; // columns side by side, no gutter (the text's padding makes the space)
+			--grid-row-gap: 0px; // stacked (phones): the image right under the text's padding
+			align-items: stretch;
+		}
+
+		.text {
+			padding: var(--duo-box-padding, var(--default-space-l));
+		}
+
+		.image figure {
+			height: 100%;
+		}
 	}
 }

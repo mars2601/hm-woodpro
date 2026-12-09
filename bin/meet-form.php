@@ -21,7 +21,7 @@ const MEET_SLUG  = 'rencontrer-woodpro';
 $template = <<<'CF7'
 <div class="form-step">
 <div class="intro">
-<p class="intro__kicker">Contact direct</p>
+<p class="intro__kicker">CONTACT DIRECT</p>
 <h2 class="form-step__title">Organisons un premier échange</h2>
 <p class="form-step__intro">Dites-nous comment vous joindre et indiquez les moments qui vous conviennent. Nous vous répondrons pour convenir d’un rendez-vous.</p>
 </div>
@@ -70,7 +70,7 @@ $template = <<<'CF7'
 </div>
 
 <div class="form-steps__nav">
-<button type="submit" class="btn btn--primary wpcf7-submit has-spinner"><span class="btn__content"><span class="btn__label">Demander un rendez-vous</span><i data-icon="arrow-right"></i></span></button>
+<button type="submit" class="btn btn--primary wpcf7-submit has-spinner"><span class="btn__content"><span class="btn__label">DEMANDER UN RENDEZ-VOUS</span><i data-icon="arrow-right"></i></span></button>
 </div>
 CF7;
 

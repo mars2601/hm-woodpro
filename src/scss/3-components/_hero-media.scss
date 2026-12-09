@@ -4,40 +4,156 @@
 // edges like the rest of the page. Same width rule as hm-starter's .container (base/_container.scss):
 // min(100% - --default-space-xl, --container-width), centred; 100% = the hero's stage (full width).
 
-// Slide change (hm-core view.js: .is-active / .is-leaving):
-// - the new image settles from 110% while it wipes in (`scale`, so hm-core's transform still applies);
-// - the next image's preview wipes in 0.2s after the image; the previous preview stays under it
-//   until it's in (hm-core hides it at once), so the box is never empty.
+// Slide change (hm-core view.js: .is-active / .is-leaving): a simple fade, the new image over the
+// previous one, no wipe, no move (hm-core's clip and shift tokens left open / still); the next image's
+// preview (no dots) the same way.
+.flexi_content.flexi_content--hero-media {
+	--hero-media-max-width: none; // the image the whole window's width (hm-core: up to 1920px)
+	--hero-media-wipe: inset(0);
+	--hero-media-shift-in: none;
+	--hero-media-shift-out: none;
+	--hero-media-wipe-back: inset(0);
+	--hero-media-shift-in-back: none;
+	--hero-media-shift-out-back: none;
+	--hero-media-fade-ease: ease-in-out;
+	// Down to the header's height above the window's bottom: the window's height minus where the hero
+	// starts (hm-core measures it on load: --hero-media-top) minus the header's height, i.e. what's
+	// above the hero plus the menu row it slides under (vertical header, below). Short windows: 36rem.
+	--_hero-media-header: var(--hero-media-top, var(--_hero-media-top));
+	--hero-media-height: calc(100svh - var(--hero-media-top, var(--_hero-media-top)) - var(--_hero-media-header));
+	--hero-media-min-height: 36rem;
+	// Buttons on the image (intro buttons, arrows): white, black text.
+	--btn-primary-bg: var(--color-white);
+	--btn-primary-bg-hover: var(--color-grey-light);
+	--btn-primary-color: var(--color-black);
+	--btn-primary-color-hover: var(--color-black);
+	padding-bottom: 0 !important;
+
+	:is(.hero-media__slide, .hero-media__next-slide) {
+		opacity: 0;
+	}
+
+	:is(.hero-media__slide, .hero-media__next-slide):is(.is-active, .is-leaving) {
+		opacity: 1;
+	}
+
+	:is(.hero-media__slide, .hero-media__next-slide).is-active {
+		transition: opacity var(--hero-media-duration) var(--hero-media-fade-ease);
+	}
+
+	// The opening's flash (hm-core) shows its image at once.
+	.hero-media__slide.is-flash {
+		opacity: 1;
+		transition: none;
+	}
+}
+
+// Arriving on the page: the title rises into place as it appears, then the line under it and the
+// buttons, one after the other.
+.flexi_content--hero-media .hero-media__content :is(.intro__kicker, .hero-media__title, .hero-media__text, .hero-media__links) {
+	animation: woodpro-hero-in 1.2s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.flexi_content--hero-media .hero-media__content {
+	.intro__kicker {
+		animation-delay: .1s;
+	}
+
+	.hero-media__title {
+		animation-delay: .2s;
+	}
+
+	.hero-media__text {
+		animation-delay: .45s;
+	}
+
+	.hero-media__links {
+		animation-delay: .6s;
+	}
+}
+
+@keyframes woodpro-hero-in {
+	from {
+		opacity: 0;
+		transform: translateY(3rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.flexi_content--hero-media .hero-media__content :is(.intro__kicker, .hero-media__title, .hero-media__text, .hero-media__links) {
+		animation: none;
+	}
+}
+
+// Vertical header, wide screens: the hero starts under the menu row (_header.scss), the header is that
+// much taller than what's above the hero.
+@media (min-width: 1024px) {
+	.site-header--vertical + .main > .flexi_content.flexi_content--hero-media:first-child {
+		--_hero-media-header: calc(var(--hero-media-top, var(--_hero-media-top)) + var(--menu-item-height));
+	}
+}
+
+// Scroll down arrow (hm-core, hero_media_scroll in inc/config.php) at the bottom, the dots above it.
 .flexi_content--hero-media {
-	margin-top: -1px; // over the header's 1px bottom border, no white line above the image
-	--hero-media-zoom: 1.1;
-	--hero-media-next-delay: .2s;
+	--hero-media-scroll-height: 1.1rem; // the menus' ⌄ (assets/icons/carret-down.svg), 2rem wide
+	--hero-media-scroll-bottom: 3.2rem;
+	--hero-media-scroll-opacity: .8;
 
-	.hero-media__slide img {
-		scale: var(--hero-media-zoom);
+	.hero-media__nav {
+		bottom: calc(var(--hero-media-scroll-bottom) + var(--hero-media-scroll-height) + 3.2rem);
 	}
 
-	.hero-media__slide.is-active img,
-	.hero-media__slide.is-leaving img {
-		scale: 1;
+	// As thick as the menus' ⌄ (_header.scss).
+	.hero-media__scroll svg [stroke] {
+		stroke-width: var(--dropdown-icon-stroke);
+	}
+}
+
+// The block after the hero: a bit more space above it than between blocks.
+.flexi_content--hero-media + .flexi_content {
+	padding-top: calc(var(--section-space, var(--space--blocks)) + var(--default-space-l));
+}
+
+// No counter (4 / 4) between the arrows.
+.hero-media__count {
+	display: none;
+}
+
+// Big title: a shadow, readable on light images.
+.flexi_content--hero-media .hero-media__title {
+	text-shadow: 0 .2rem 2.4rem rgb(0 0 0 / .45);
+}
+
+// Small phones: the centred text inside the page's gutter (hm-core's phone inset, --default-space; its
+// --default-space-xl padding on top would leave the title a narrow column), the title shrinking with
+// the window, so it holds on two lines.
+@media (max-width: 479px) {
+	.flexi_content--hero-media.hero-media--center .hero-media__content {
+		padding-inline: 0;
 	}
 
-	.hero-media__slide.is-active img {
-		transition: scale calc(var(--hero-media-duration) * 1.5) cubic-bezier(.22, 1, .36, 1);
+	.flexi_content--hero-media .hero-media__title {
+		font-size: min(var(--font-size-h1), 9.6vw);
 	}
+}
 
-	.hero-media__next-slide {
-		transition: clip-path 0s linear calc(var(--hero-media-duration) + var(--hero-media-next-delay));
-	}
+// The line under it (e.g. "CONCEPTION – FABRICATION – PLACEMENT", capitals as typed: inc/capitals.php).
+.flexi_content--hero-media .hero-media__text {
+	letter-spacing: .02em;
+}
 
-	.hero-media__next-slide.is-active {
-		transition: clip-path var(--hero-media-duration) var(--hero-media-ease) var(--hero-media-next-delay);
-	}
+// Arrows bar (hm-core, config hero_media_nav): the hero's white round buttons, the counter between
+// them, the legend (image caption) after.
+.hero-media__nav {
+	font-size: 1.4rem;
+	font-weight: 500;
+	text-shadow: var(--hero-media-text-shadow); // readable on light images
+}
 
-	@media (prefers-reduced-motion: reduce) {
-		--hero-media-zoom: 1;
-		--hero-media-next-delay: 0s;
-	}
+// The arrows: the image shows through (white at 30%), solid white on hover.
+.flexi_content--hero-media .hero-media__arrow {
+	--btn-primary-bg: rgb(255 255 255 / .3);
+	--btn-primary-bg-hover: var(--color-white);
 }
 
 // Text on the left (bottom left corner, hm-core): a black veil from that corner under the text, fading
@@ -46,12 +162,17 @@
 	--hero-media-overlay: radial-gradient(ellipse 75% 85% at 0% 100%, rgb(0 0 0 / .7), rgb(0 0 0 / .4) 45%, rgb(0 0 0 / 0) 100%);
 }
 
+// Text centred: a lighter black veil, an oval under the text in the middle, fading out towards the edges.
+.flexi_content--hero-media.hero-media--center {
+	--hero-media-overlay: radial-gradient(ellipse 55% 50% at 50% 50%, rgb(0 0 0 / .45), rgb(0 0 0 / .25) 50%, rgb(0 0 0 / 0) 100%);
+}
+
 // The text sits on the image: no space under it (the intro's margin-bottom, _intro.scss).
 .flexi_content--hero-media .hero-media__content .intro {
 	margin-bottom: 0;
 }
 
-.flexi_content--hero-media .hero-media__content {
+.flexi_content--hero-media :is(.hero-media__content, .hero-media__nav) {
 	--_container: min(100% - var(--default-space-xl, 4.8rem), var(--container-width, 152.2rem));
 
 	left: calc((100% - var(--_container)) / 2);

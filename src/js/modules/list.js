@@ -1,7 +1,10 @@
 /**
- * Réalisations list (archive-realisation.php): the type filters and "load more" are links to
- * real pages; here they are loaded in place. A filter replaces the cards and updates the URL
- * (back / forward follow); "load more" adds the next page's cards.
+ * Lists of cards: réalisations (archive-realisation.php) and news (home.php). The filters and
+ * "load more" are links to real pages; here they are loaded in place.
+ * Markup: [data-list] around the filters ([data-filter] links), [data-list-grid] (its children are
+ * the cards) and [data-list-more] (the [data-load-more] link).
+ * A filter replaces the cards and updates the URL (back / forward follow); "load more" adds the
+ * next page's cards.
  * Other links to the list or a type (the menu's types, data-paths) load in place too: the page
  * header and its entrance animation stay as they are.
  * Cards: the shown ones fade out, the new ones come in as on page load (hm-starter motion).
@@ -21,8 +24,8 @@ const cardsOut = ( cards ) =>
 		? gsap.to( cards, { autoAlpha: 0, y: -10, duration: 0.2, ease: 'power1.in' } ).then()
 		: Promise.resolve();
 
-export default function realisations( root = document ) {
-	const list = root.querySelector( '[data-realisations]' );
+export default function lists( root = document ) {
+	const list = root.querySelector( '[data-list]' );
 	if ( ! list ) {
 		return;
 	}
@@ -31,7 +34,7 @@ export default function realisations( root = document ) {
 		if ( ! response.ok ) {
 			throw new Error( response.status );
 		}
-		return new DOMParser().parseFromString( await response.text(), 'text/html' ).querySelector( '[data-realisations]' );
+		return new DOMParser().parseFromString( await response.text(), 'text/html' ).querySelector( '[data-list]' );
 	};
 	const busy = ( on ) => list.setAttribute( 'aria-busy', on ? 'true' : 'false' );
 
@@ -39,11 +42,11 @@ export default function realisations( root = document ) {
 	async function show( url, push ) {
 		busy( true );
 		try {
-			const [ next ] = await Promise.all( [ parse( url ), cardsOut( [ ...list.querySelectorAll( '.realisations__item' ) ] ) ] );
+			const [ next ] = await Promise.all( [ parse( url ), cardsOut( [ ...list.querySelectorAll( '[data-list-grid] > *' ) ] ) ] );
 			list.replaceChildren( ...next.children ); // filters, cards and "load more"
-			cardsIn( [ ...list.querySelectorAll( '.realisations__item' ) ] );
+			cardsIn( [ ...list.querySelectorAll( '[data-list-grid] > *' ) ] );
 			if ( push ) {
-				window.history.pushState( { realisations: true }, '', url );
+				window.history.pushState( { list: true }, '', url );
 			}
 			// The menu's current item follows.
 			document.querySelectorAll( '.current-menu-item' ).forEach( ( li ) => li.classList.remove( 'current-menu-item' ) );
@@ -61,10 +64,10 @@ export default function realisations( root = document ) {
 		link.classList.add( 'btn--disabled' );
 		try {
 			const next = await parse( link.href );
-			const cards = [ ...next.querySelectorAll( '.realisations__item' ) ];
-			list.querySelector( '[data-realisations-grid]' ).append( ...cards );
+			const cards = [ ...next.querySelectorAll( '[data-list-grid] > *' ) ];
+			list.querySelector( '[data-list-grid]' ).append( ...cards );
 			cardsIn( cards );
-			list.querySelector( '[data-realisations-more]' ).replaceWith( next.querySelector( '[data-realisations-more]' ) );
+			list.querySelector( '[data-list-more]' ).replaceWith( next.querySelector( '[data-list-more]' ) );
 			cards[ 0 ]?.querySelector( 'a' ).focus( { preventScroll: true } );
 		} catch {
 			window.location.href = link.href;

@@ -3,8 +3,8 @@
 // Layout tokens read by hm-starter (base/_grid.scss, base/_container.scss).
 
 :root {
-	--grid-gap: calc(var(--default-space) * 4);     // gutter between columns (.grid > [class*=grid-col])
-	--grid-row-gap: calc(var(--default-space) * 4); // space between rows when columns wrap
+	--grid-gap: calc(var(--default-space) * 2);     // gutter between columns (.grid > [class*=grid-col])
+	--grid-row-gap: calc(var(--default-space) * 2); // space between rows when columns wrap
 
 	// Container widths (uncomment to change; defaults in hm-starter base/_container.scss).
 	--container-width: 132.2rem;        // .container
@@ -15,6 +15,15 @@
 	// 12rem by width) on windows 1000px high and more; below, 3rem less per 100px of height
 	// missing (laptops), down to 6rem.
 	--section-space: clamp(min(6rem, var(--space--blocks)), calc(var(--space--blocks) - (1000px - 100vh) * .3), var(--space--blocks));
+
+	// Things that show / hide while scrolling, all at the same pace: the top bar, the header (lower,
+	// hidden in the footer), the footer's big logo.
+	--motion-duration: .4s;
+	--motion-ease: cubic-bezier(.22, 1, .36, 1); // fast start, soft landing
+
+	// Corners of every card and box (Cards, réalisation cards, Text & image box, contact cards, map):
+	// the buttons' round ends (half their height, --btn-height in 3-components/_btn.scss).
+	--box-radius: calc(var(--btn-height) / 2);
 }
 
 // The grid's negative margins (half of --grid-gap: 4.8rem) are wider than the container's side
@@ -23,6 +32,14 @@
 // `hidden`, so sticky elements inside (sticky menu) keep working.
 main {
 	overflow-x: clip;
+}
+
+// Older browsers without `clip` (Safari before 16): `hidden`, which only costs them the sticky
+// elements inside <main>.
+@supports not (overflow-x: clip) {
+	main {
+		overflow-x: hidden;
+	}
 }
 
 // The scrollbar's space is always kept: no sideways jump when scrolling gets locked and unlocked

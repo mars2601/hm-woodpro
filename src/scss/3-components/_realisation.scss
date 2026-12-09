@@ -9,28 +9,28 @@
 .realisation-hero {
 	--realisation-hero-ratio: 4 / 3;
 
-	padding-top: var(--default-space-l);
+	padding-top: 0;
 
 	@include media-queries.mq(small) {
 		--realisation-hero-ratio: 21 / 9;
 	}
 
-	// As wide as the home hero (hm-core hero-media: .container--full up to --hero-media-max-width).
+	// The whole window's width, as the home hero (.container--full, _hero-media.scss).
 	&__media {
 		position: relative;
 		overflow: hidden;
-		max-width: 1920px;
 		max-height: 80svh;
 		margin-inline: auto;
 		aspect-ratio: var(--realisation-hero-ratio);
 		background-color: var(--color-grey-light);
 
-		// Darker at the top: the title stays readable on light photos.
+		// A light black veil under the centred title, fading out towards the edges (as the home hero
+		// with its text centred, _hero-media.scss): readable on light photos.
 		&::after {
 			content: "";
 			position: absolute;
-			inset: 0 0 50%;
-			background: linear-gradient(rgb(0 0 0 / .35), transparent);
+			inset: 0;
+			background: radial-gradient(ellipse 55% 50% at 50% 50%, rgb(0 0 0 / .45), rgb(0 0 0 / .25) 50%, rgb(0 0 0 / 0) 100%);
 			pointer-events: none;
 		}
 
@@ -42,14 +42,24 @@
 		}
 	}
 
-	// The title at the content's edges (.container, centred over the image).
+	// Upper title ("Réalisation") and title in the middle of the image, centred (within the content's
+	// width, .container).
 	&__inner {
 		position: absolute;
 		z-index: 1;
-		top: var(--default-space-l);
-		right: 0;
-		left: 0;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--intro-gap, var(--default-space-s));
 		margin-inline: auto;
+		text-align: center;
+	}
+
+	&__kicker {
+		margin: 0;
+		color: var(--color-white);
 	}
 
 	&__title {
@@ -94,7 +104,7 @@
 
 	dd {
 		margin: 0;
-		font-size: 1.4rem;
+		font-size: 1.6rem;
 		font-weight: 600;
 	}
 }

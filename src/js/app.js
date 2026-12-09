@@ -9,14 +9,16 @@ import { onReady } from 'hm-starter/js/modules/core';
 import './modules/intro'; // first-load intro: holds the entrance animations while it plays
 import menu from './modules/menu';
 import footerReveal from './modules/footer-reveal';
-import headerAlign from './modules/header-align';
+import headerScroll from './modules/header-scroll';
 import back from './modules/back';
-import realisations from './modules/realisations';
+import lists from './modules/list';
+import contactEntry from './modules/contact-entry';
 
 onReady( () => {
 	menu();
-	headerAlign();
+	headerScroll();
 	footerReveal();
 	back();
-	realisations();
+	lists();
+	contactEntry();
 } );

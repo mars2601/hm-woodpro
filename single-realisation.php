@@ -19,6 +19,7 @@ get_header();
 			<div class="realisation-hero__media container--full" data-animate="fade">
 				<?php the_post_thumbnail( 'full', [ 'sizes' => '100vw', 'fetchpriority' => 'high', 'loading' => 'eager' ] ); ?>
 				<div class="realisation-hero__inner container">
+					<p class="realisation-hero__kicker intro__kicker"><?php echo esc_html_x( 'Project', 'kicker above the title, in capitals', 'woodpro' ); ?></p>
 					<h1 class="realisation-hero__title"><?php the_title(); ?></h1>
 				</div>
 			</div>

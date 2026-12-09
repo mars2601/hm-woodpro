@@ -13,7 +13,7 @@
 
 .contact-steps {
 	--steps-card-bg: var(--color-grey-light);
-	--steps-card-radius: var(--default-space);
+	--steps-card-radius: var(--box-radius);
 	--steps-card-padding: var(--default-space-l);
 	--steps-dot-size: 4.4rem;
 	--steps-dot-overlap: calc(var(--steps-dot-size) * -.22);
@@ -25,6 +25,15 @@
 
 	@include media-queries.mq(medium) {
 		--steps-card-padding: var(--default-space-xl);
+	}
+
+	// Team photos above the title: the entry page's overlapping circles, same size (_contact-entry.scss).
+	&__team {
+		--door-step-size: 5.2rem;
+		--door-step-overlap: calc(var(--door-step-size) * -.22);
+
+		justify-content: center;
+		margin-bottom: var(--default-space-s);
 	}
 
 	&__title {
@@ -89,12 +98,13 @@
 			}
 		}
 
-		// ✓ at the end: the logo's gradient ring (as on the entry page).
+		// ✓ at the end: the logo's gradient ring (as on the entry page), also once sent (current).
 		&--end {
 			display: block;
 		}
 
-		&--end .form-steps__num {
+		&--end .form-steps__num,
+		&--end.is-current .form-steps__num {
 			border: 2px solid transparent;
 			background:
 				linear-gradient(var(--color-white), var(--color-white)) padding-box,
@@ -141,6 +151,26 @@
 	}
 }
 
+// From 1024px: the grey card centred in the page (an empty column on its right as wide as the steps'
+// on its left; hm-core: steps column, card), up to --steps-card-max wide. On narrower screens the card
+// takes the right column first, before it gets narrower. The page as wide as the others for it.
+@media (min-width: 1024px) {
+	.contact-steps {
+		--steps-card-max: 71.3rem;
+
+		.container--small:has(.form-steps--side) {
+			--container-small-width: var(--container-width);
+		}
+
+		.form-steps--side {
+			--steps-side-width: 20rem; // enough for the step titles
+			// No gap (it would stay on the right once that column is empty): the steps' column includes it.
+			grid-template-columns: minmax(calc(var(--steps-side-width) + var(--default-space-l)), 1fr) minmax(0, var(--steps-card-max)) minmax(0, 1fr);
+			column-gap: 0;
+		}
+	}
+}
+
 @media (min-width: 1024px) {
 	.contact-steps .form-steps--side {
 		.form-steps__progress {
@@ -181,17 +211,8 @@
 				color: var(--color-white);
 			}
 
-			// ✓: filled with the logo's gradient, a white check, its title in the gradient too.
+			// ✓: the gradient ring of the row (above), its title in the gradient.
 			&--end {
-				.form-steps__num {
-					border: 0;
-					background: var(--gradient-brand);
-
-					&::after {
-						background-color: var(--color-white);
-					}
-				}
-
 				.form-steps__label {
 					background: var(--gradient-brand);
 					background-clip: text;
@@ -309,5 +330,92 @@
 		background-color: var(--steps-card-bg);
 		font-size: var(--font-size-h5);
 		text-align: center;
+	}
+}
+
+/* "Configurer mon projet" (bin/contact-steps-form.php): upper title of a step, choices one per row,
+   the summary (black box) at the end.
+========================================================================== */
+.contact-steps {
+	.form-step__kicker {
+		margin: 0 0 var(--default-space-xs);
+		color: var(--color-grey-dark);
+		font-size: 1.1rem;
+		font-weight: 700;
+		letter-spacing: .14em;
+	}
+
+	// Choices one under the other (profile, progress…), the label on the left.
+	.field--boxed.field--wide :is(.field__options, .wpcf7-radio, .wpcf7-checkbox) {
+		grid-template-columns: 1fr;
+	}
+
+	.field--boxed .field__help {
+		text-align: right;
+	}
+
+	.form-summary {
+		padding: var(--steps-card-padding);
+		border-radius: var(--steps-card-radius);
+		background-color: var(--color-black);
+		color: var(--color-white);
+
+		.form-step__kicker {
+			color: var(--color-grey);
+		}
+
+		.form-step__title {
+			margin-bottom: var(--default-space);
+			color: inherit;
+		}
+	}
+
+	.form-summary__list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0 var(--default-space);
+		margin: 0;
+
+		@include media-queries.mq(small) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		> div {
+			padding: var(--default-space-s) 0;
+			border-bottom: 1px solid var(--color-grey-line-dark);
+		}
+
+		dt {
+			margin-bottom: .4rem;
+			color: var(--color-grey);
+			font-size: 1rem;
+			letter-spacing: .1em;
+		}
+
+		dd {
+			margin: 0;
+			font-weight: 600;
+		}
+	}
+
+	.form-summary__note {
+		margin: var(--default-space) 0 0;
+		color: var(--color-grey);
+		font-size: 1.2rem;
+		text-align: center;
+	}
+}
+
+// Side layout: the steps shown on a condition sit in a CF7CF group, which takes the card's padding
+// (hm-core _steps.scss) on top of their own. The steps outside a group (profile, contact details,
+// summary) get as much, so every step has the same width; the buttons follow.
+@media (min-width: 1024px) {
+	.contact-steps .form-steps--side > .form-step {
+		padding: calc(var(--steps-card-padding) * 2) calc(var(--steps-card-padding) * 2) 0;
+	}
+
+	// The buttons too: aligned on the steps' content, as far from the card's bottom as it is from its top.
+	.contact-steps .form-steps--side > .form-steps__nav {
+		padding: var(--steps-card-padding) calc(var(--steps-card-padding) * 2) calc(var(--steps-card-padding) * 2);
 	}
 }

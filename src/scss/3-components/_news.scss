@@ -1,0 +1,45 @@
+// ---------
+// 3-components
+// News (home.php, inc/news.php): the posts as hm/cards boxes (_cards.scss, text on the left),
+// without the lines above and below; "load more" under them. The page header: _realisations.scss.
+
+.news {
+	--cards-grid-border: none;
+
+	.cards__grid {
+		padding: 0;
+	}
+
+	// The title with the text (inc/news.php).
+	.card__content > h2 {
+		margin: 0 0 var(--default-space-s);
+	}
+
+	// Phones: the image keeps its 3:2 (as every card), the text box under it is at least as tall (same
+	// ratio, growing with a longer text); no space between them, the box's padding instead.
+	@media (max-width: 767px) {
+		.card.has-images {
+			gap: 0;
+
+			.card__body {
+				aspect-ratio: 3 / 2;
+				margin-top: 0;
+				padding-top: var(--card-box-padding);
+			}
+		}
+	}
+
+	&__empty {
+		margin: 0;
+	}
+
+	&__more {
+		display: flex;
+		justify-content: center;
+		margin-top: var(--default-space-xl);
+
+		&:empty {
+			display: none;
+		}
+	}
+}

@@ -1,19 +1,22 @@
 <?php
 /**
- * The furniture types under "Mobilier" in the main menu, in their order: each opens the
- * réalisations list filtered on it (/type-de-mobilier/{slug}/). Replaces the items under Mobilier.
+ * The furniture types under "Mobilier" in a menu (the main one by default, or the one at the menu
+ * location given: footer…), in their order: each opens the réalisations list filtered on it
+ * (/type-de-mobilier/{slug}/). Replaces the items under Mobilier.
  *
  *   wp @woodpro eval-file wp-content/themes/hm-woodpro/bin/realisations-menu.php
+ *   wp @woodpro eval-file wp-content/themes/hm-woodpro/bin/realisations-menu.php footer
  *
  * Run again after adding types (or add them in Appearance › Menus › Types de mobilier).
  */
 
 namespace Woodpro\Bin;
 
-$menu   = wp_get_nav_menu_object( get_nav_menu_locations()['primary'] ?? 0 );
-$parent = $menu ? current( array_filter( wp_get_nav_menu_items( $menu ), fn( $item ) => ! $item->menu_item_parent && 'Mobilier' === $item->title ) ) : null;
+$location = $args[0] ?? 'primary'; // phpcs:ignore -- eval-file's arguments.
+$menu     = wp_get_nav_menu_object( get_nav_menu_locations()[ $location ] ?? 0 );
+$parent   = $menu ? current( array_filter( wp_get_nav_menu_items( $menu ), fn( $item ) => ! $item->menu_item_parent && 'MOBILIER' === mb_strtoupper( $item->title ) ) ) : null;
 if ( ! $parent ) {
-	\WP_CLI::error( 'No "Mobilier" item at the top of the main menu.' );
+	\WP_CLI::error( sprintf( 'No "Mobilier" item at the top of the menu at "%s".', $location ) );
 }
 
 // The items under Mobilier (and theirs).
@@ -58,4 +61,4 @@ $walk  = function ( int $parent_id ) use ( &$walk, &$order, $children ) {
 };
 $walk( 0 );
 
-\WP_CLI::success( sprintf( '%d types under Mobilier. Removed: %s.', count( $types ), $removed ? implode( ', ', $removed ) : 'nothing' ) );
+\WP_CLI::success( sprintf( '%d types under Mobilier (%s). Removed: %s.', count( $types ), $menu->name, $removed ? implode( ', ', $removed ) : 'nothing' ) );

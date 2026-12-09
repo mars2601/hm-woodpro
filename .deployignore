@@ -1,0 +1,7 @@
+# Not uploaded by export-site.sh (development only): the site runs from build/.
+src/
+*.map
+package.json
+package-lock.json
+webpack.config.js
+.deployignore

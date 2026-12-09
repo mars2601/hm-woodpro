@@ -8,14 +8,24 @@
 
 @use "tools/media-queries" as media-queries;
 
-// The page is as tall as its content (not hm-starter's .main min-height: 90vh).
-.main--contact-entry {
+// The page is as tall as its content (not hm-starter's .main min-height: 90vh); on a taller
+// window, the main takes the free space so the footer stays at the bottom. Also the steps pages
+// (_contact-steps.scss), the same minimal header and footer.
+body:has(> :is(.main--contact-entry, .main--contact-steps)) {
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+}
+
+.main--contact-entry,
+.main--contact-steps {
+	flex: 1 0 auto;
 	min-height: 0;
 }
 
 .contact-entry {
 	--door-bg: var(--color-grey-light);
-	--door-radius: 2.4rem;
+	--door-radius: var(--box-radius);
 	--door-padding: clamp(var(--default-space), 3vw, 4rem);
 	--door-step-size: 5.2rem;
 	--door-step-overlap: calc(var(--door-step-size) * -.22);
@@ -46,7 +56,7 @@
 		border-bottom: var(--door-line);
 
 		@include media-queries.mq(medium) {
-			grid-template-columns: minmax(0, 5fr) 1px minmax(0, 8fr);
+			grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); // the two cards the same width
 
 			// The vertical line, in the middle column.
 			&::before {
@@ -72,10 +82,27 @@
 /* Cards
 ========================================================================== */
 .contact-door {
+	position: relative;
 	display: flex;
 	overflow: hidden;
 	border-radius: var(--door-radius);
 	background-color: var(--door-bg);
+
+	// The whole card leads to its button's link (templates/contact-entry.php); the button stays on top.
+	&__cover {
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+	}
+
+	&:has(&__cover) {
+		cursor: pointer;
+	}
+
+	&__actions .btn {
+		position: relative;
+		z-index: 2;
+	}
 
 	&__body {
 		display: flex;
@@ -116,8 +143,9 @@
 		}
 	}
 
-	// Photo on the left half (stacked above under 992px), cover.
-	&--meet.has-image {
+	// Photo (cover): on the left of the card, the content on the right (both cards alike); on top
+	// under the small breakpoint.
+	&.has-image {
 		flex-direction: column;
 
 		@include media-queries.mq(small) {
@@ -126,25 +154,43 @@
 	}
 
 	&__image {
+		position: relative; // the photo fills the box, its own size doesn't stretch it
 		flex: none;
 		aspect-ratio: 16 / 10;
 
-		@include media-queries.mq(small) {
-			width: 42.5%;
-			aspect-ratio: auto;
-		}
-
 		img {
+			position: absolute;
+			inset: 0;
 			display: block;
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
+		}
+
+		@include media-queries.mq(small) {
+			width: 42.5%;
+			aspect-ratio: auto;
 		}
 	}
 }
 
 /* Steps (1 2 3 4 5 ✓) and team photos: overlapping circles
 ========================================================================== */
+// A light wave: the circles lift one after the other (--i, set inline) while their card has
+// .is-waving (src/js/modules/contact-entry.js: both cards every 6s, a card alone on hover).
+@keyframes door-wave {
+	0%, 100% { transform: none; }
+	40% { transform: translateY(-.4rem); }
+}
+
+.is-waving :is(.contact-door__steps, .contact-door__team) > li {
+	animation: door-wave .6s var(--motion-ease, ease) calc(var(--i, 0) * .08s) both;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+
 .contact-door__steps,
 .contact-door__team {
 	display: flex;
@@ -202,6 +248,7 @@
 	overflow: hidden;
 	border: 2px solid var(--color-white);
 	background-color: var(--color-white);
+	box-shadow: 0 .4rem 1.2rem rgb(0 0 0 / .12);
 
 	img {
 		display: block;

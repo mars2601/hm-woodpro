@@ -12,6 +12,23 @@ body {
 	color: var(--color-black);
 }
 
+// Text links (not buttons, not whole cards): burgundy, underlined on hover; --link-color per theme.
+// No specificity, so the menus, footer… keep their own link colours.
+:where(a:not(.btn, .card)) {
+	color: var(--link-color, var(--color-burgundy));
+
+	&:hover,
+	&:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: .2em;
+	}
+}
+
+// A whole card as a link: the text keeps its colour.
+:where(a.card) {
+	color: inherit;
+}
+
 /* Block themes (spacing from hm-starter base/_sections.scss; colours here)
 ========================================================================== */
 @include sections.collapse("none", "dark", "grey");
@@ -26,9 +43,14 @@ body {
 	--cards-grid-border: 1px solid var(--color-grey-line-dark);
 	--faq-border: 1px solid var(--color-grey-line-dark);
 	--intro-divider-color: var(--color-grey-line-dark);
+	--link-color: var(--color-white); // burgundy is too dark on black
 	--duo-box-bg: var(--color-grey-dark);
 	--duo-box-color: var(--color-white);
 	--duo-box-border: 1px solid var(--color-grey);
+	--realisation-card-bg: var(--color-white); // réalisation cards (Posts grid): white band, black text
+	--realisation-card-color: var(--color-black);
+	--realisation-card-bg-hover: var(--color-black);
+	--realisation-card-color-hover: var(--color-white);
 	.card{
 		color: var(--color-grey-white);
 		--field-color: var(--color-white);
@@ -37,8 +59,7 @@ body {
 		--btn-primary-color: var(--color-black);
 		--card-box-bg: var(--color-grey-dark);
 		--card-box-color: var(--color-white);
-		--card-box-border: 1px solid var(--color-white);
-		--card-box-border: 1px solid var(--color-grey);
+		--card-box-border: none;
 	}
 }
 
@@ -52,7 +73,7 @@ body {
 	.card{
 		--card-box-bg: var(--color-grey-light);
 		--card-box-color: var(--color-black);
-		--card-box-border: 1px solid var(--color-grey-line-light);
+		--card-box-border: none;
 	}
 }
 
@@ -62,6 +83,9 @@ body {
 
 .theme--grey{
 	background: var(--gradient-grey);
+	.card{
+		--card-box-bg: var(--color-white); // light grey would melt into the gradient
+	}
 }
 
 /* Page themes (header colours)
@@ -71,4 +95,5 @@ body {
 	--header-fg: var(--color-white);
 	--header-border: rgb(255 255 255 / .15);
 	--header-logo: var(--color-white);
+	--header-item-hover-bg: rgb(255 255 255 / .08);
 }

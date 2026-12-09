@@ -19,10 +19,21 @@ add_filter( 'hm/cta_banner_default', function (): array {
 	];
 } );
 
-/** The Contact – entry page, in the current language: the default button's link. */
+/** Slug of the "How would you like to continue?" page, when it no longer uses the Contact – entry template. */
+const CONTACT_ENTRY_SLUG = 'projets-comment-souhaitez-vous-continuer';
+
+/**
+ * The Contact – entry page, in the current language: the default button's link. The page with that
+ * template, or else the page with that slug (its two ways in as blocks).
+ */
 function contact_entry_url(): string {
 	$pages = get_pages( [ 'meta_key' => '_wp_page_template', 'meta_value' => CONTACT_ENTRY_TEMPLATE, 'number' => 1 ] );
-	return $pages ? (string) get_permalink( $pages[0] ) : '';
+	$page  = $pages[0] ?? get_page_by_path( CONTACT_ENTRY_SLUG );
+	if ( ! $page ) {
+		return '';
+	}
+	$id = (int) apply_filters( 'wpml_object_id', $page->ID, 'page', true ); // WPML: the translation, if any
+	return (string) get_permalink( $id );
 }
 
 /**
@@ -33,8 +44,8 @@ function cta(): void {
 	if ( is_404() || minimal_chrome() ) {
 		return;
 	}
-	if ( is_singular() ) {
-		$post = get_queried_object();
+	if ( settings_post_id() ) { // the page shown, or the news page (inc/news.php)
+		$post = get_post( settings_post_id() );
 		if ( has_block( 'hm/cta-banner', $post ) || ( function_exists( 'get_field' ) && get_field( 'hide_cta', $post->ID ) ) ) {
 			return;
 		}

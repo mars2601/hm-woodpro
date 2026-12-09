@@ -2,7 +2,8 @@
 /**
  * Content types: Réalisations (post type `realisation`) and their Types de mobilier
  * (taxonomy `type-mobilier`, hierarchical: checkboxes in the editor, filter in the list).
- * URLs: /realisations/{slug}/ and /type-de-mobilier/{slug}/ (after a permalink flush).
+ * URLs: /realisations/{slug}/ and /type-de-mobilier/{slug}/ (after a permalink flush); the list: the
+ * Réalisations page's address (inc/realisations.php), else /realisations/.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -30,7 +31,7 @@ add_action( 'init', function () {
 		'show_in_rest'  => true, // block editor
 		'menu_icon'     => 'dashicons-hammer',
 		'menu_position' => 20,
-		'has_archive'   => true,
+		'has_archive'   => Woodpro\realisations_slug(), // the list's page's address (inc/realisations.php)
 		'rewrite'       => [ 'slug' => 'realisations', 'with_front' => false ],
 		'supports'      => [ 'title', 'editor', 'thumbnail', 'excerpt', 'revisions', 'page-attributes' ],
 		'template'      => Woodpro\realisation_template(), // a new one starts with these blocks (inc/realisations.php)

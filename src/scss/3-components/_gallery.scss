@@ -4,6 +4,7 @@
 // around "3/7" on the right (fraction: hm-starter carousel.js reads --gallery-pagination).
 //   --gallery-per-view       images in view
 //   --gallery-ratio          the images
+//   --gallery-space          between the intro and the images, the images and the caption/button
 
 @use "tools/media-queries" as media-queries;
 
@@ -12,9 +13,23 @@
 	--gallery-per-view: 2;
 	--gallery-ratio: 3 / 2;
 	--gallery-gap: var(--default-space);
+	--gallery-space: calc(var(--default-space) * 2); // as the block intros (_intro.scss)
 
 	@include media-queries.mq(medium) {
 		--gallery-per-view: 4;
+	}
+
+	// Intro (title, text): its last element keeps no margin, the space is below it.
+	.text-top {
+		margin-bottom: var(--gallery-space);
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+
+		&:empty {
+			display: none;
+		}
 	}
 
 	.swiper-slide {
@@ -39,10 +54,17 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--default-space);
-		margin-top: var(--default-space);
+		margin-top: var(--gallery-space);
 
-		.left > * {
-			margin: 0;
+		.left {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--default-space-s);
+
+			> * {
+				margin: 0;
+			}
 		}
 	}
 
