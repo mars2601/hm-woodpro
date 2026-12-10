@@ -28,6 +28,7 @@ add_filter( 'hm/config', function ( array $config ) {
 	$config['blocks'][]       = 'faq';         // FAQ: intro + questions that open on click (hm-core)
 	$config['blocks'][]       = 'icon-cards';  // Icon cards: intro + cards with an icon, title and paragraph (hm-core)
 	$config['svg_uploads']    = true;          // SVG logos in the media library (cleaned on upload, hm-core inc/Svg.php)
+	$config['list_numbers']   = [ 'page' ];     // Pages list: a "N°" column before the title (01, 02_A…), sorted by it (hm-core inc/Numbers.php)
 	$config['duo_single_image'] = true;       // Text & image: one image, no carousel
 	$config['duo_boxed']      = true;         // Text & image: Content inside a box setting (src/scss/3-components/_duo-text-image.scss)
 	$config['cards_layout']   = true;         // Cards: Alignment + Content inside boxes settings (src/scss/3-components/_cards.scss)
