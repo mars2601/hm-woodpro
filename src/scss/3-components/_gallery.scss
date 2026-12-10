@@ -27,7 +27,9 @@
 			margin-bottom: 0;
 		}
 
-		&:empty {
+		// Nothing written (no text, or the editor's empty paragraph): no intro, and no space for it
+		// (an empty intro's margin would show above the block).
+		&:not(:has(> :not(:empty))) {
 			display: none;
 		}
 	}

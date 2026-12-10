@@ -109,6 +109,26 @@
 	}
 }
 
+/* Content: one space everywhere, between the blocks and inside them (the grid's columns, e.g. Text &
+   image; the two images of an Image + image), so their gutters line up; the next block has no space
+   above (same colour theme: collapse, hm-starter _sections.scss)
+========================================================================== */
+.realisation-content {
+	--realisation-gap: var(--default-space);
+	--grid-gap: var(--realisation-gap);
+	--grid-row-gap: var(--realisation-gap);
+	--duo-images-gap: var(--realisation-gap);
+
+	> .flexi_content:not(:last-child) {
+		padding-bottom: var(--realisation-gap);
+	}
+
+	// Gallery: above and below the images (intro, caption and arrows; set on the block, _gallery.scss).
+	.flexi_content--gallery {
+		--gallery-space: var(--realisation-gap);
+	}
+}
+
 /* Other réalisations: the list's cards and grid (_realisations.scss), under a title between lines
 ========================================================================== */
 .related-realisations {
