@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Woodpro theme.
 msgid ""
 msgstr ""
-"Project-Id-Version: Woodpro 0.1.0\n"
+"Project-Id-Version: Woodpro 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/hm-woodpro\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-10T15:37:00+00:00\n"
+"POT-Creation-Date: 2026-12-10T12:55:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woodpro\n"
@@ -35,19 +35,19 @@ msgstr ""
 msgid "Marcel Pirnay"
 msgstr ""
 
-#: archive-realisation.php:13
+#: archive-realisation.php:36
 msgid "Our completed projects."
 msgstr ""
 
-#: archive-realisation.php:14
+#: archive-realisation.php:37
 msgid "Browse WOODPRO projects by furniture type and by use."
 msgstr ""
 
-#: archive-realisation.php:37
+#: archive-realisation.php:61
 msgid "No projects in this category yet."
 msgstr ""
 
-#: archive-realisation.php:43
+#: archive-realisation.php:67
 #: home.php:51
 msgid "Load more"
 msgstr ""
@@ -56,58 +56,63 @@ msgstr ""
 msgid "No news yet."
 msgstr ""
 
-#: inc/config.php:90
+#: inc/capitals.php:120
+#: inc/config.php:96
+msgid "Footer – Home"
+msgstr ""
+
+#: inc/config.php:94
 msgid "Sup menu left"
 msgstr ""
 
-#: inc/config.php:91
+#: inc/config.php:95
 msgid "Sup menu right"
 msgstr ""
 
-#: inc/config.php:114
-#: inc/config.php:154
+#: inc/config.php:119
+#: inc/config.php:159
 msgid "Header"
 msgstr ""
 
-#: inc/config.php:119
+#: inc/config.php:124
 msgid "Header layout"
 msgstr ""
 
-#: inc/config.php:120
+#: inc/config.php:125
 msgid "Desktop only. \"Default\" uses the site setting (Appearance › Customize › Header)."
 msgstr ""
 
-#: inc/config.php:123
+#: inc/config.php:128
 msgid "Default"
 msgstr ""
 
-#: inc/config.php:124
-#: inc/config.php:167
+#: inc/config.php:129
+#: inc/config.php:172
 msgid "Horizontal (logo left, menu right)"
 msgstr ""
 
-#: inc/config.php:125
-#: inc/config.php:168
+#: inc/config.php:130
+#: inc/config.php:173
 msgid "Vertical (logo, then menu)"
 msgstr ""
 
-#: inc/config.php:134
+#: inc/config.php:139
 msgid "Top bar"
 msgstr ""
 
-#: inc/config.php:135
+#: inc/config.php:140
 msgid "Hide the top bar on this page"
 msgstr ""
 
-#: inc/config.php:136
+#: inc/config.php:141
 msgid "The small bar above the logo (top menus, languages)."
 msgstr ""
 
-#: inc/config.php:162
+#: inc/config.php:167
 msgid "Layout"
 msgstr ""
 
-#: inc/config.php:163
+#: inc/config.php:168
 msgid "Default for all pages (desktop only: mobile always shows logo + burger). A page can choose another one in its sidebar, \"Header layout\"."
 msgstr ""
 
@@ -122,12 +127,13 @@ msgstr ""
 
 #: inc/contact-entry.php:67
 #: inc/contact-entry.php:105
-#: inc/realisations.php:116
+#: inc/realisations.php:156
 msgid "Image"
 msgstr ""
 
 #: inc/contact-entry.php:68
-msgid "Top of the card (landscape)."
+#: inc/contact-entry.php:106
+msgid "Left part of the card (portrait)."
 msgstr ""
 
 #: inc/contact-entry.php:76
@@ -140,7 +146,7 @@ msgstr ""
 
 #: inc/contact-entry.php:86
 #: inc/contact-entry.php:123
-#: inc/cta.php:57
+#: inc/cta.php:68
 msgid "Title"
 msgstr ""
 
@@ -151,17 +157,13 @@ msgstr ""
 
 #: inc/contact-entry.php:94
 #: inc/contact-entry.php:131
-#: inc/cta.php:65
+#: inc/cta.php:76
 #: inc/news.php:61
 msgid "Button"
 msgstr ""
 
 #: inc/contact-entry.php:99
 msgid "Meet Woodpro"
-msgstr ""
-
-#: inc/contact-entry.php:106
-msgid "Left part of the card (portrait)."
 msgstr ""
 
 #: inc/contact-entry.php:114
@@ -179,105 +181,104 @@ msgstr ""
 msgid "Contact – steps"
 msgstr ""
 
-#: inc/content.php:13
-#: inc/content.php:15
+#: inc/content.php:14
+#: inc/content.php:16
 msgid "Projects"
 msgstr ""
 
-#: inc/content.php:14
-#: inc/realisations.php:71
-#: single-realisation.php:22
+#: inc/content.php:15
+#: inc/realisations.php:125
 msgid "Project"
 msgstr ""
 
-#: inc/content.php:16
+#: inc/content.php:17
 msgid "Add project"
 msgstr ""
 
-#: inc/content.php:17
+#: inc/content.php:18
 msgid "Add a project"
 msgstr ""
 
-#: inc/content.php:18
+#: inc/content.php:19
 msgid "Edit project"
 msgstr ""
 
-#: inc/content.php:19
+#: inc/content.php:20
 msgid "New project"
 msgstr ""
 
-#: inc/content.php:20
+#: inc/content.php:21
 msgid "View project"
 msgstr ""
 
-#: inc/content.php:21
+#: inc/content.php:22
 msgid "View projects"
 msgstr ""
 
-#: inc/content.php:22
+#: inc/content.php:23
 msgid "Search projects"
 msgstr ""
 
-#: inc/content.php:23
+#: inc/content.php:24
 msgid "No projects found."
 msgstr ""
 
-#: inc/content.php:24
+#: inc/content.php:25
 msgid "No projects found in Trash."
 msgstr ""
 
-#: inc/content.php:25
+#: inc/content.php:26
 msgid "All projects"
 msgstr ""
 
-#: inc/content.php:26
+#: inc/content.php:27
 msgid "Project image"
 msgstr ""
 
-#: inc/content.php:27
+#: inc/content.php:28
 msgid "Set project image"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/content.php:41
-#: inc/content.php:43
-#: inc/realisations.php:266
+#: inc/content.php:42
+#: inc/content.php:44
+#: inc/realisations.php:306
 msgid "Furniture types"
 msgstr ""
 
-#: inc/content.php:42
+#: inc/content.php:43
 msgid "Furniture type"
 msgstr ""
 
-#: inc/content.php:44
+#: inc/content.php:45
 msgid "All furniture types"
 msgstr ""
 
-#: inc/content.php:45
+#: inc/content.php:46
 msgid "Edit furniture type"
 msgstr ""
 
-#: inc/content.php:46
+#: inc/content.php:47
 msgid "View furniture type"
 msgstr ""
 
-#: inc/content.php:47
+#: inc/content.php:48
 msgid "Add a furniture type"
 msgstr ""
 
-#: inc/content.php:48
+#: inc/content.php:49
 msgid "New furniture type"
 msgstr ""
 
-#: inc/content.php:49
+#: inc/content.php:50
 msgid "Search furniture types"
 msgstr ""
 
-#: inc/content.php:50
+#: inc/content.php:51
 msgid "No furniture types found."
 msgstr ""
 
-#: inc/content.php:51
+#: inc/content.php:52
 msgid "← Back to furniture types"
 msgstr ""
 
@@ -285,30 +286,30 @@ msgstr ""
 msgid "Your project"
 msgstr ""
 
-#: inc/cta.php:52
-#: inc/cta.php:76
+#: inc/cta.php:63
+#: inc/cta.php:87
 msgid "Call to action"
 msgstr ""
 
-#: inc/cta.php:58
+#: inc/cta.php:69
 msgid "At the bottom of every page. A page can have its own: add a \"CTA banner\" block to it."
 msgstr ""
 
-#: inc/cta.php:60
+#: inc/cta.php:71
 #: inc/options.php:34
 msgid "Let’s shape your ideas."
 msgstr ""
 
-#: inc/cta.php:82
+#: inc/cta.php:93
 msgid "Hide the call to action"
 msgstr ""
 
-#: inc/cta.php:83
+#: inc/cta.php:94
 msgid "The banner at the bottom of the page (default: Appearance › Footer)."
 msgstr ""
 
 #: inc/news.php:35
-#: inc/realisations.php:111
+#: inc/realisations.php:151
 msgid "Card"
 msgstr ""
 
@@ -337,7 +338,7 @@ msgid "The card's text is the Excerpt (below)."
 msgstr ""
 
 #: inc/news.php:64
-#: inc/news.php:135
+#: inc/news.php:140
 msgid "Read the article"
 msgstr ""
 
@@ -350,100 +351,105 @@ msgstr ""
 msgid "Site internet par"
 msgstr ""
 
-#: inc/realisations.php:73
-#: inc/realisations.php:174
+#: inc/realisations.php:45
+#: inc/realisations.php:67
+msgid "Projects page"
+msgstr ""
+
+#: inc/realisations.php:52
+msgid "Its address becomes the projects list's, its blocks are shown above the cards."
+msgstr ""
+
+#: inc/realisations.php:127
+#: inc/realisations.php:214
 msgid "Design"
 msgstr ""
 
-#: inc/realisations.php:73
+#: inc/realisations.php:127
 msgid "Who designed it (architect, designer…)."
 msgstr ""
 
-#: inc/realisations.php:74
-#: inc/realisations.php:175
+#: inc/realisations.php:128
+#: inc/realisations.php:215
 msgid "Made by"
 msgstr ""
 
-#: inc/realisations.php:75
-#: inc/realisations.php:177
+#: inc/realisations.php:129
+#: inc/realisations.php:217
 msgid "Place"
 msgstr ""
 
-#: inc/realisations.php:75
+#: inc/realisations.php:129
 msgid "Town: also on the cards."
 msgstr ""
 
-#: inc/realisations.php:76
-msgid "Year"
-msgstr ""
-
-#: inc/realisations.php:80
-msgid "Client"
-msgstr ""
-
-#: inc/realisations.php:84
-msgid "Private"
-msgstr ""
-
-#: inc/realisations.php:85
-msgid "Professional"
-msgstr ""
-
-#: inc/realisations.php:93
+#: inc/realisations.php:133
 msgid "Other projects"
 msgstr ""
 
-#: inc/realisations.php:94
+#: inc/realisations.php:134
 msgid "Shown at the bottom (up to 3). Left empty or short: filled with projects of the same type, then others."
 msgstr ""
 
-#: inc/realisations.php:117
+#: inc/realisations.php:157
 msgid "Its card on the Furniture types page. Empty: the image of its latest project."
 msgstr ""
 
-#: inc/realisations.php:176
+#: inc/realisations.php:216
 msgid "Type"
 msgstr ""
 
-#: inc/realisations.php:261
+#: inc/realisations.php:301
 msgid "All"
 msgstr ""
 
-#: parts/site-footer.php:76
-#: parts/site-header.php:87
+#: parts/site-footer.php:82
+#: parts/site-header.php:100
 msgid "Home"
 msgstr ""
 
-#: parts/site-header.php:56
+#: parts/site-footer.php:84
+msgctxt "footer column title, capitals as the others"
+msgid "Home"
+msgstr ""
+
+#: parts/site-header.php:53
 msgid "Language:"
 msgstr ""
 
-#: parts/site-header.php:70
+#: parts/site-header.php:75
+#: parts/site-header.php:96
 msgid "Top menu left"
 msgstr ""
 
-#: parts/site-header.php:74
+#: parts/site-header.php:79
+#: parts/site-header.php:108
 msgid "Top menu right"
 msgstr ""
 
-#: parts/site-header.php:83
-#: parts/site-header.php:96
+#: parts/site-header.php:88
+#: parts/site-header.php:112
 msgid "Back"
 msgstr ""
 
-#: parts/site-header.php:96
+#: parts/site-header.php:112
 msgid "Main navigation"
 msgstr ""
 
-#: parts/site-header.php:109
+#: parts/site-header.php:128
 msgid "Menu"
+msgstr ""
+
+#: single-realisation.php:22
+msgctxt "kicker above the title, in capitals"
+msgid "Project"
 msgstr ""
 
 #: single-realisation.php:49
 msgid "Other projects you may like"
 msgstr ""
 
-#: templates/contact-entry.php:20
+#: templates/contact-entry.php:36
 msgid "Continue"
 msgstr ""
 

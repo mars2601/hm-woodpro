@@ -119,7 +119,6 @@ add_action( 'acf/init', function () {
 		'instructions'  => $instructions,
 		'type'          => 'text',
 		'default_value' => $default,
-		'wrapper'       => [ 'width' => 25 ],
 	];
 	acf_add_local_field_group( [
 		'key'      => 'group_woodpro_realisation',
@@ -128,19 +127,6 @@ add_action( 'acf/init', function () {
 			$text( 'conception', __( 'Design', 'woodpro' ), __( 'Who designed it (architect, designer…).', 'woodpro' ) ),
 			$text( 'maker', __( 'Made by', 'woodpro' ), '', 'WOODPRO' ),
 			$text( 'place', __( 'Place', 'woodpro' ), __( 'Town: also on the cards.', 'woodpro' ) ),
-			[
-				'key'           => 'field_woodpro_realisation_client',
-				'name'          => 'realisation_client',
-				'label'         => __( 'Client', 'woodpro' ),
-				'type'          => 'select',
-				'choices'       => [
-					''             => '—',
-					'particulier'  => __( 'Private', 'woodpro' ),
-					'professionnel' => __( 'Professional', 'woodpro' ),
-				],
-				'return_format' => 'array',
-				'wrapper'       => [ 'width' => 25 ],
-			],
 			[
 				'key'           => 'field_woodpro_realisation_related',
 				'name'          => 'realisation_related',
@@ -156,7 +142,7 @@ add_action( 'acf/init', function () {
 		'location' => [
 			[ [ 'param' => 'post_type', 'operator' => '==', 'value' => 'realisation' ] ],
 		],
-		'position' => 'normal',
+		'position' => 'side',
 		'style'    => 'default',
 	] );
 	// A furniture type's card (Furniture types page template).

@@ -135,7 +135,7 @@ add_action( 'acf/init', function () {
 		'location' => [
 			[ [ 'param' => 'page_template', 'operator' => '==', 'value' => CONTACT_ENTRY_TEMPLATE ] ],
 		],
-		'position' => 'normal',
+		'position' => 'side',
 		'style'    => 'default',
 	] );
 } );
